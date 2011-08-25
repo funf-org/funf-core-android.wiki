@@ -1,0 +1,8 @@
+#summary How to get started with Funf
+#labels
+
+=Getting Started=
+
+Funf is designed to be used by people with any level of technical expertise.  If you are looking to explore what Funf can do before jumping into the code, you may want to go through the tutoial on the funf website.
+
+Template

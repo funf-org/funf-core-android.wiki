@@ -35,3 +35,4 @@ inconsistent on mobile devices.  Funf's data management services
 is robust in the face of unavailable SD cards and inconsistent network
 availability.
 
+[GettingStarted Get Started ->]

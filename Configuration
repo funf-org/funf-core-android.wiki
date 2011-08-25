@@ -1,0 +1,56 @@
+#summary How to configure Funf using Json files
+#labels
+
+=Configuration=
+Whether you build your own Android App or use the Funf demonstration app, you can take advantage of the built in configuration services.  
+
+Funf configuration is in the Json format.  It can be used to specify what probes should run, what parameters they should run with, and what data should be recorded to which database.  It also specifies how often to archive data to the SD card and where and when to upload the data to servers.  For full details of how to write configuration files, see the specification below.  Unless specified otherwise, all periods are in seconds.  All fields are optional and have defaults if they are not specified.
+
+==Example==
+{{{
+{
+    "version": 1,
+    "configUpdatePeriod": 10800,
+    "archivePeriod": 3600,
+    "remoteArchivePeriod": 7200,
+    "dataRequests": {
+        "edu.mit.media.hd.funf.probe.builtin.BatteryProbe": [
+            { "PERIOD": 300 }
+        ],
+        "edu.mit.media.hd.funf.probe.builtin.HardwareInfoProbe": [
+            { "PERIOD": 604800 }
+        ],
+        "edu.mit.media.hd.funf.probe.builtin.ActivityProbe": [
+            { "PERIOD": 600, "DURATION": 30 },
+            { "PERIOD": 3600, "DURATION": 120 }
+        ]
+    },
+    "databases": {
+        "activityAndBattery": {
+            "uploadUrl": "http:\/\/www.samplewebsite.com\/uploadurl",
+            "probesToRecord": [
+                "edu.mit.media.hd.funf.probe.builtin.ActivityProbe",
+                "edu.mit.media.hd.funf.probe.builtin.BatteryProbe",
+                "edu.mit.media.hd.funf.probe.builtin.HardwareInfoProbe",
+            ]
+        }
+    }
+}
+}}}
+
+==Specification==
+	* *version* - (integer) Arbitrary number representing the version of your application.  Can be used to determine the latest version of the app
+	* *configUrl* - (string URL)
+	* *configUpdatePeriod* - (integer seconds)
+	* *archivePeriod* - (integer seconds)
+	* *remoteArchivePeriod* - (integer seconds)
+	* *dataRequests* - (object) The collection of probe data requests. 
+		* *names* - (string) Fully qualified probe class names
+		* *values* - (array) A list of data requests.  
+			* *request* - (object) Key value pairs that represent parameters that will be sent to the probe.  You should specify the data you want to collect.  Common parameters include PERIOD, DURATION, START, and END.
+	* *databases* - (object) Specifies what data will be recorded, and to what databases.
+		* *names* - (string) Name of the database.  Will be used for filenames, so do not use special characters.
+		* *values* - (object) Settings for the database.
+			* *uploadUrl* - (string URL) the URL this data will be uploaded to when remotely archived
+			* *probesToRecord* - (array) An array of Probe fully qualified java class names.
+			

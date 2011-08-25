@@ -1,0 +1,4 @@
+#summary Storage mechanisms in Funf
+#labels
+
+=Storing Data=
