@@ -1,0 +1,80 @@
+#summary An overview of the Funf package structure
+#labels
+
+=Architecture Overview=
+<wiki:toc max_depth="2" />
+
+The Funf source code is divided into a few mostly independent packages.  
+This is a quick overview to get developers acquainted with the functionality and structure of the Funf package structure.
+Many classes are public, to encourage experimentation and extending the system.
+
+==Probe==
+Contains all of logic for probes.  The abstract class Probe is the class from which all probes extend.  
+However, there are other abstract classes that may be relevant to extend if you are building a new Probe.
+For example, DatedContentProviderProbe may be more appropriate if you are building a Probe which reads a 
+content provider that contains a date.  A SynchronousProbe is useful for very simple probes that don't have 
+long running processes.
+
+
+==Probe.builtin==
+Many common probes are already built and available in this package.
+	* Accelerometer Sensor
+	* Activity
+	* Android Info
+	* Applications
+	* Audio Files
+	* Battery
+	* Bluetooth
+	* Browser Bookmarks
+	* Browser Searches
+	* Call Log
+	* Contact
+	* Gravity Sensor
+	* Gyroscope Sensor
+	* Hardware Info
+	* Images
+	* Light Sensor
+	* Linear Acceleration Sensor
+	* Location
+	* Magnetic Field Sensor
+	* Time Offset
+	* Orientation Sensor
+	* Pressure Sensor
+	* Proximity Sensor
+	* Rotation Vector Sensor
+	* Running Applications
+	* Screen
+	* SMS
+	* Telephony
+	* Temperature Sensor
+	* Videos
+	* Wifi
+
+==Storage==
+Recording data to disk and sending it to a server is a common requirement.  The Storage package contains
+convenience interfaces and classes for ensuring the persistence of data, and sending it to a central location.
+Storage has file agnostic services like ArchiverService and RemoteArchiverService, as well as the database
+specific DatabaseService.  These classes are designed to be extended with custom behavior.  See the
+Configured section for an example.
+
+Archiving is performed using two interfaces.  Programming to these interfaces allows decoration and 
+composition of existing archive types.
+	* *Archive* - Interface for a class that stores files on disk
+		* FileDirectoryArchive - basic directory archive
+		* BackedUpArchive - creates a backup of any file removed from this archive
+		* CompositeFileArchive - files will attempt to be added to the first available sub archive
+	* *RemoteArchive* - Interface for a class that sends file to a remote server
+		* HttpArchive - represents a server url that files will be sent to via multipart form POST
+
+==Configured==
+Many Funf features can be controlled using a JSON configuration file.  This package contains the services
+required to acquire, parse, and implement the settings in a configuration file.
+	* ConfigurationUpdaterService - periodically gets a configuration file from a url, and updates the system if the configuration changes
+	* ConfiguredDatabaseService - uses configuration to determine what databases to create
+	* ConfiguredDataListenerService - uses configuration to determine which probes to record
+	* ConfiguredArchiverService - allows customized archive periods, and encryption keys
+	* ConfiguredRemoteArchiverService - allows customized remote archiving period and upload url
+
+==Client==
+Communicating with probes via broadcasts can be tedious.  To make this easier the client package has the ProbeCommunicator 
+which has convenience methods for requesting status and data from probes.
