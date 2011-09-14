@@ -59,21 +59,33 @@ Configured section for an example.
 
 Archiving is performed using two interfaces.  Programming to these interfaces allows decoration and 
 composition of existing archive types.
-	* *Archive* - Interface for a class that stores files on disk
-		* FileDirectoryArchive - basic directory archive
-		* BackedUpArchive - creates a backup of any file removed from this archive
-		* CompositeFileArchive - files will attempt to be added to the first available sub archive
-	* *RemoteArchive* - Interface for a class that sends file to a remote server
-		* HttpArchive - represents a server url that files will be sent to via multipart form POST
 
+	* *Recording Data*
+		* *DatabaseService* - create and manage synchronous access to database files
+			* NameValueDatabaseService - uses NameValueDatabaseHelper and simple writes timestamp, name, value pairs to the a database table
+		* NameValueProbeDataListener - an example of a listener that sends a record intent to the NameValueDatabaseService
+		* BundleSerializer - An interface for serializing Funf data bundles into a string that can be recorded to a database
+	
+	* *Manage Files*
+		* *Archive* - Interface for a class that stores files on disk
+			* FileDirectoryArchive - basic directory archive
+			* BackedUpArchive - creates a backup of any file removed from this archive
+			* CompositeFileArchive - files will attempt to be added to the first available sub archive
+	
+	* *Uploading Files*
+		* *RemoteArchive* - Interface for a class that sends file to a remote server
+			* HttpArchive - represents a server url that files will be sent to via multipart form POST
+		* *UploadService* - root class for uploading files 
+			* HttpUploadService - uses http to upload files to a url
+	
 ==Configured==
-Many Funf features can be controlled using a JSON configuration file.  This package contains the services
-required to acquire, parse, and implement the settings in a configuration file.
-	* ConfigurationUpdaterService - periodically gets a configuration file from a url, and updates the system if the configuration changes
-	* ConfiguredDatabaseService - uses configuration to determine what databases to create
-	* ConfiguredDataListenerService - uses configuration to determine which probes to record
-	* ConfiguredArchiverService - allows customized archive periods, and encryption keys
-	* ConfiguredRemoteArchiverService - allows customized remote archiving period and upload url
+Many Funf features can be controlled using a JSON configuration file.  This package contains the ConfiguredPipeline service which allows you to configure data pipelines using json files.  To use this abstract class create a non-abstract class that extends ConfiguredPipeline and override methods as appropriate.  Some methods you may want to consider overriding are:
+	* *getBundleSerializer()* - returns the serializer object that will convert data bundles into strings (No default)
+	* *getConfig()* - returns the FunfConfig object this service will use.  This can be used to load configuration from file or from a remote site the first time it is used. (Default: <blank>)
+	* *getDatabaseServiceClass()* - returns the class of the database service that is used data recorded to.  (Default: NameValueDatabaseService)
+	* *getUploadServiceClass()* - returns the class of the upload service that is used. (Default: HttpUploadService)
+	* *getProbeDataListener()* - returns the BroadcastReceiver class that will listen for Funf broadcasts and send write intents to the DatabaseService.  (Default: NameValueProbeDataListener)
+
 
 ==Client==
 Communicating with probes via broadcasts can be tedious.  To make this easier the client package has the ProbeCommunicator 
