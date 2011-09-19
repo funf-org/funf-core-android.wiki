@@ -11,6 +11,8 @@ Below are the list of probes that come bundled with the Funf framework.
 
 
 = Motion =
+Capture a devices motion to understand how a user is moving.
+
 == Accelerometer Sensor ==
 Measures the acceleration applied to the device.  All values are in SI units (m/s^2).
 
@@ -329,23 +331,14 @@ Elements of the rotation vector are unitless. The x,y, and z axis are defined in
   "ACCURACY": [
     -44,
     -44,
-    -44,
-    -44,
-    -44,
     -44
   ],
   "X_SIN_THETA_OVER_2": [
     0.011889799,
     0.011889799,
-    0.011889799,
-    0.011889799,
-    0.011889799,
     0.011889799
   ],
   "Y_SIN_THETA_OVER_2": [
-    0.015241201,
-    0.015241201,
-    0.015241201,
     0.015241201,
     0.015241201,
     0.015241201
@@ -354,15 +347,9 @@ Elements of the rotation vector are unitless. The x,y, and z axis are defined in
   "Z_SIN_THETA_OVER_2": [
     -0.9821749,
     -0.9821749,
-    -0.9821749,
-    -0.9821749,
-    -0.9821749,
     -0.9821749
   ],
   "EVENT_TIMESTAMP": [
-    151051185118000,
-    151051185118000,
-    151051185118000,
     151051185118000,
     151051185118000,
     151051185118000
@@ -390,12 +377,15 @@ Records how active the person is.  Uses the AccelerometerProbe data to calculate
 }
 }}}
 
-= Sensors =
+
+= Environment =
 == Light Sensor ==
+== Temperature Sensor ==
+== Proximity Sensor ==
 == Magnetic Field Sensor ==
 == Pressure Sensor ==
-== Proximity Sensor ==
-== Temperature Sensor ==
+
+
 
 = Phone Info =
 == Android Info ==
@@ -404,16 +394,24 @@ Records how active the person is.  Uses the AccelerometerProbe data to calculate
 == Time Offset ==
 == Telephony ==
 
-= Environment/Location =
+
+
+
+= Wireless Networks =
 == Bluetooth ==
 == Wifi ==
 == Cell ==
-== Location ==
+
+
+
 
 = Communication =
 == Contact ==
 == Call Log ==
 == SMS ==
+
+
+
 
 = Behavior =
 == Running Applications ==
@@ -424,5 +422,6 @@ Records how active the person is.  Uses the AccelerometerProbe data to calculate
 == Videos ==
 == Audio Files ==
 == Images ==
+== Location ==
 	
 	
