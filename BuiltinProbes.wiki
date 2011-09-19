@@ -983,14 +983,398 @@ Messages sent and received by this device using SMS.  Sensitive data is hashed f
 
 
 = Behavior =
+Information about user behavior on their device.
+
 == Running Applications ==
+The current running stack of applications.
+{{{
+{
+  "TIMESTAMP": 1316125889,
+  "RUNNING_TASKS": [
+    {
+      "baseActivity": {
+        "mClass": "edu.mit.media.funf.collector.RootActivity",
+        "mPackage": "edu.mit.media.funf.collector"
+      },
+      "topActivity": {
+        "mClass": "edu.mit.media.funf.collector.RootActivity",
+        "mPackage": "edu.mit.media.funf.collector"
+      },
+      "numRunning": 1,
+      "numActivities": 1,
+      "id": 129
+    },
+    {
+      "baseActivity": {
+        "mClass": "com.android.launcher2.Launcher",
+        "mPackage": "com.android.launcher"
+      },
+      "topActivity": {
+        "mClass": "com.android.launcher2.Launcher",
+        "mPackage": "com.android.launcher"
+      },
+      "numRunning": 1,
+      "numActivities": 1,
+      "id": 77
+    },
+    {
+      "baseActivity": {
+        "mClass": "com.android.contacts.DialtactsActivity",
+        "mPackage": "com.android.contacts"
+      },
+      "topActivity": {
+        "mClass": "com.android.contacts.DialtactsActivity",
+        "mPackage": "com.android.contacts"
+      },
+      "numRunning": 1,
+      "numActivities": 1,
+      "id": 123
+    }
+  ]
+}
+}}}
+
+
 == Applications ==
+What applications are installed on the device. Also specifies applications that were uninstalled.
+{{{
+{
+  "TIMESTAMP": 1316125944,
+  "INSTALLED_APPLICATIONS": [
+    {
+      "dataDir": "/data/data/com.google.android.location",
+      "taskAffinity": "com.google.android.location",
+      "sourceDir": "/system/app/NetworkLocation.apk",
+      "nativeLibraryDir": "/data/data/com.google.android.location/lib",
+      "processName": "com.google.process.gapps",
+      "publicSourceDir": "/system/app/NetworkLocation.apk",
+      "installLocation": -1,
+      "flags": 572997,
+      "enabled": true,
+      "targetSdkVersion": 10,
+      "descriptionRes": 0,
+      "theme": 0,
+      "uid": 10019,
+      "packageName": "com.google.android.location",
+      "logo": 0,
+      "labelRes": 2130837504,
+      "icon": 0
+    },
+    {
+      "dataDir": "/data/data/com.android.voicedialer",
+      "taskAffinity": "com.android.voicedialer",
+      "sourceDir": "/system/app/VoiceDialer.apk",
+      "nativeLibraryDir": "/data/data/com.android.voicedialer/lib",
+      "processName": "com.android.voicedialer",
+      "publicSourceDir": "/system/app/VoiceDialer.apk",
+      "installLocation": -1,
+      "flags": 572997,
+      "enabled": true,
+      "targetSdkVersion": 10,
+      "descriptionRes": 0,
+      "theme": 16973835,
+      "uid": 10004,
+      "packageName": "com.android.voicedialer",
+      "logo": 0,
+      "labelRes": 2130968576,
+      "icon": 2130837504
+    }
+  ],
+  "UNINSTALLED_APPLICATIONS": [
+    {
+      "dataDir": "/data/data/com.weather.Weather",
+      "taskAffinity": "com.weather.Weather",
+      "sourceDir": "/data/app/com.weather.Weather-1.apk",
+      "nativeLibraryDir": "/data/data/com.weather.Weather/lib",
+      "processName": "com.weather.Weather",
+      "publicSourceDir": "/data/app/com.weather.Weather-1.apk",
+      "installLocation": -1,
+      "flags": 48710,
+      "enabled": true,
+      "targetSdkVersion": 4,
+      "descriptionRes": 0,
+      "theme": 16973830,
+      "uid": 10079,
+      "packageName": "com.weather.Weather",
+      "logo": 0,
+      "labelRes": 2131361793,
+      "icon": 2130837560
+    }
+  ]
+}  
+}}}
+
+
 == Screen ==
+Records when the screen turns off and on.
+{{{
+{
+  "TIMESTAMP": 1316129309,
+  "SCREEN_ON": true
+}
+}}}
+
+
 == Browser Bookmarks ==
+{{{
+{
+  "TIMESTAMP": 1316046146,
+  "BOOKMARKS": [
+    {
+      "title": "{\"ONE_WAY_HASH\":\"287bfbbdc7cfd48b82a9c569d27067a34faead53\"}",
+      "bookmark": 0,
+      "_id": 1595,
+      "date": 1316046146049,
+      "visits": 1,
+      "created": 0,
+      "url": "{\"ONE_WAY_HASH\":\"287bfbbdc7cfd48b82a9c569d27067a34faead53\"}"
+    },
+    {
+      "title": "{\"ONE_WAY_HASH\":\"876275b15bef65dd0d2ca9dc08ac3b8f90245570\"}",
+      "bookmark": 0,
+      "_id": 1594,
+      "date": 1316046124410,
+      "visits": 0,
+      "created": 0,
+      "url": "{\"ONE_WAY_HASH\":\"876275b15bef65dd0d2ca9dc08ac3b8f90245570\"}"
+    },
+    {
+      "title": "{\"ONE_WAY_HASH\":\"789a555c1ee75217cd7aa2c5f8afd8ced9e65826\"}",
+      "bookmark": 0,
+      "_id": 1593,
+      "date": 1315948293765,
+      "visits": 1,
+      "created": 0,
+      "url": "{\"ONE_WAY_HASH\":\"30448464a84dc37c036a667c0e31eb9aecc85a82\"}"
+    }
+  ]
+}
+}}}
+
 == Browser Searches ==
+{{{
+{
+  "TIMESTAMP": 1316046124,
+  "SEARCHES": [
+    {
+      "_id": 80,
+      "date": 1316046124901,
+      "search": "{\"ONE_WAY_HASH\":\"876275b15bef65dd0d2ca9dc08ac3b8f90245570\"}"
+    },
+    {
+      "_id": 79,
+      "date": 1315778981866,
+      "search": "{\"ONE_WAY_HASH\":\"e5a2206ed277c1056cea9338115148645bd8555c\"}"
+    },
+    {
+      "_id": 78,
+      "date": 1315671849267,
+      "search": "{\"ONE_WAY_HASH\":\"68bb75d24bdb38da03227dc3d90452019f96c5c1\"}"
+    }
+  ]
+}
+}}}
 == Videos ==
+Video files on the device.
+{{{
+{
+  "TIMESTAMP": 1314900176,
+  "VIDEOS": [
+    {
+      "bucket_id": "1174776152",
+      "bookmark": 0,
+      "date_modified": 1314900176,
+      "album": "1_Sep_2011_18-01-53_GMT",
+      "bucket_display_name": "1_Sep_2011_18-01-53_GMT",
+      "title": "{\"ONE_WAY_HASH\":\"25f8366a6f3f222d2484dbddf227c08905785cfa\"}",
+      "duration": 3584,
+      "mini_thumb_magic": 1271538286,
+      "_id": "47",
+      "mime_type": "video/mp4",
+      "date_added": 1315695843,
+      "_display_name": "{\"ONE_WAY_HASH\":\"ae919b8a8758bf5ab5b39910199fa2090f0b79ca\"}",
+      "isprivate": 0,
+      "_size": 1171546,
+      "longitude": 0.0,
+      "artist": "\u003cunknown\u003e",
+      "latitude": 0.0,
+      "datetaken": 1314900176000
+    },
+    {
+      "bucket_id": "1506676782",
+      "bookmark": 0,
+      "date_modified": 1313600186,
+      "album": "Camera",
+      "bucket_display_name": "Camera",
+      "title": "{\"ONE_WAY_HASH\":\"3d56d956450b97c037f9a546598c2f2a330ac5ec\"}",
+      "duration": 14653,
+      "mini_thumb_magic": -440241642,
+      "_id": "46",
+      "mime_type": "video/mp4",
+      "date_added": 1313600186,
+      "_display_name": "{\"ONE_WAY_HASH\":\"e2d66bc63cb6c2f2d124aeec6cbf46da0ca10630\"}",
+      "isprivate": 0,
+      "_size": 5480596,
+      "longitude": 0.0,
+      "artist": "\u003cunknown\u003e",
+      "latitude": 0.0,
+      "datetaken": 1313600186000
+    }
+  ]
+}
+}}}
+
 == Audio Files ==
+Audio files on the device.
+{{{
+{
+  "TIMESTAMP": 1311937,
+  "AUDIO_FILES": [
+    {
+      "date_modified": 1311937252,
+      "album": "download",
+      "is_alarm": false,
+      "is_ringtone": false,
+      "track": 0,
+      "artist_id": 2,
+      "is_music": true,
+      "album_id": 2,
+      "title": "{\"ONE_WAY_HASH\":\"bec2d6c68c9319a5812f6d4ca11455cb71250bfe\"}",
+      "duration": 3239,
+      "is_notification": false,
+      "_id": "35",
+      "mime_type": "audio/mpeg",
+      "date_added": 1311948053,
+      "_display_name": "{\"ONE_WAY_HASH\":\"b6c38acef286fbb12c8b72087715865293cc7ed2\"}",
+      "_size": 6478,
+      "year": 0,
+      "artist": "\u003cunknown\u003e"
+    },
+    {
+      "date_modified": 1307305844,
+      "album": "download",
+      "is_alarm": false,
+      "is_ringtone": false,
+      "track": 0,
+      "artist_id": 2,
+      "is_music": true,
+      "album_id": 2,
+      "title": "{\"ONE_WAY_HASH\":\"6ebf629279d53d1c4c34bbccaea4d0c447e9605e\"}",
+      "duration": 31243,
+      "is_notification": false,
+      "_id": "34",
+      "mime_type": "audio/mpeg",
+      "date_added": 1307291445,
+      "_display_name": "{\"ONE_WAY_HASH\":\"c50c439afd65685cc126b3b387d0bd70a65df5c6\"}",
+      "_size": 62485,
+      "year": 0,
+      "artist": "\u003cunknown\u003e"
+    }
+  ]
+}
+}}}
+
 == Images ==
+Image files on the device.
+{{{
+{
+  "TIMESTAMP": 1316000712,
+  "IMAGES": [
+	{
+      "bucket_id": "1506676782",
+      "orientation": 0,
+      "date_modified": 1312060620,
+      "bucket_display_name": "{\"ONE_WAY_HASH\":\"4da9c9af9631e294961d5a16fdc681ca3d84f508\"}",
+      "title": "{\"ONE_WAY_HASH\":\"ecc613e31642f16783da3fbb25943c5eafefe52\"}",
+      "mini_thumb_magic": 867321541,
+      "_id": "142",
+      "mime_type": "image/jpeg",
+      "date_added": 1312071421,
+      "_display_name": "{\"ONE_WAY_HASH\":\"8eec46fa3d33efc804ef6202d3bc4b62a19a6471\"}",
+      "isprivate": 0,
+      "description": "",
+      "_size": 2272384,
+      "longitude": -71.087637,
+      "latitude": 42.360938,
+      "datetaken": 1312071420000
+    },
+    {
+      "bucket_id": "1506676782",
+      "orientation": 180,
+      "date_modified": 1312057590,
+      "bucket_display_name": "{\"ONE_WAY_HASH\":\"4da9c9af9631e294961d5a16fdc681ca3d84f508\"}",
+      "title": "{\"ONE_WAY_HASH\":\"aa1bc843e2b6ad420a73e415af2d795b6552eab7\"}",
+      "mini_thumb_magic": -483944364,
+      "_id": "141",
+      "mime_type": "image/jpeg",
+      "date_added": 1312068391,
+      "_display_name": "{\"ONE_WAY_HASH\":\"b6a90f2ac480c4f06d59a06341939296ef153bb7\"}",
+      "isprivate": 0,
+      "description": "",
+      "_size": 1439330,
+      "longitude": -71.087637,
+      "latitude": 42.360938,
+      "datetaken": 1312068390000
+    },
+    {
+      "bucket_id": "1506676782",
+      "orientation": 180,
+      "date_modified": 1312057584,
+      "bucket_display_name": "{\"ONE_WAY_HASH\":\"4da9c9af9631e294961d5a16fdc681ca3d84f508\"}",
+      "title": "{\"ONE_WAY_HASH\":\"cf70ec1c29cd460f4cfbeedf4ce2dd8cba207541\"}",
+      "mini_thumb_magic": -1137136377,
+      "_id": "140",
+      "mime_type": "image/jpeg",
+      "date_added": 1312068384,
+      "_display_name": "{\"ONE_WAY_HASH\":\"32199908db52948be8017a1687b0040732751b89\"}",
+      "isprivate": 0,
+      "description": "",
+      "_size": 1617194,
+      "longitude": -71.087637,
+      "latitude": 42.360938,
+      "datetaken": 1312068383000
+    }
+  ]
+}
+
+
+}}}
+
 == Location ==
-	
+Device location.
+
+{{{
+{
+  "TIMESTAMP": 1316035121,
+  "LOCATION": {
+    "mResults": [
+      0.0,
+      0.0
+    ],
+    "mProvider": "network",
+    "mExtras": {
+      "networkLocationType": "wifi",
+      "networkLocationSource": "cached"
+    },
+    "mDistance": 0.0,
+    "mTime": 1316035121482,
+    "mAltitude": 0.0,
+    "mLongitude": -71.08764001,
+    "mLon2": 0.0,
+    "mLon1": 0.0,
+    "mLatitude": 42.36126327000001,
+    "mLat1": 0.0,
+    "mLat2": 0.0,
+    "mInitialBearing": 0.0,
+    "mHasSpeed": false,
+    "mHasBearing": false,
+    "mHasAltitude": false,
+    "mHasAccuracy": true,
+    "mAccuracy": 52.0,
+    "mSpeed": 0.0,
+    "mBearing": 0.0
+  }
+}
+}}}
+
 	
