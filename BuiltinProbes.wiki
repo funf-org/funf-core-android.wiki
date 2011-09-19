@@ -1,0 +1,332 @@
+#summary Probes that come packaged with Funf
+
+Below are the list of probes that come bundled with the Funf framework.
+<wiki:toc max_depth="2" />
+
+===Common Parameters===
+* *DURATION* - Minimum length of time probe will run (seconds)
+* *PERIOD* - Length of time between probe runs (seconds)
+* *START* - Date after which probe is allowed to run (unix timestamp, seconds since epoch)
+* *END* - Date before which probe is allowed to run (unix timestamp, seconds since epoch)
+
+
+= Motion =
+== Accelerometer Sensor ==
+Measures the acceleration applied to the device.  All values are in SI units (m/s^2).
+
+More information in the [Android Reference http://developer.android.com/reference/android/hardware/SensorEvent.html]
+
+* *Name:* edu.mit.media.funf.probe.builtin.AccelerometerSensorProbe
+* *Required Permissions:* none
+* *Required Features:* android.hardware.sensor.accelerometer
+* *Parameters:* 
+	* DURATION (default 60s)
+	* PERIOD (default 3600s)
+	* START
+	* END
+* *Example Data:*
+{{{
+{
+  "TIMESTAMP": 1315975642,
+  "SENSOR": {
+    "RESOLUTION": 0.019153614,
+    "POWER": 0.23,
+    "NAME": "KR3DM 3-axis Accelerometer",
+    "VERSION": 1,
+    "TYPE": 1,
+    "MAXIMUM_RANGE": 19.6133,
+    "VENDOR": "STMicroelectronics"
+  },
+  "ACCURACY": [
+    3,
+    3
+  ],
+  "X": [
+    -0.15322891,
+    -0.15322891
+  ],
+  "Y": [
+    -0.15322891,
+    -0.15322891
+  ],
+  "Z": [
+    9.844957,
+    9.844957
+  ],
+  "EVENT_TIMESTAMP": [
+    87694509262000,
+    87694509262000
+  ]
+}
+}}}
+
+== Gravity Sensor ==
+A three dimensional vector indicating the direction and magnitude of gravity. Units are m/s^2. The coordinate system is the same as is used by the acceleration sensor.
+
+Note: When the device is at rest, the output of the gravity sensor should be identical to that of the accelerometer.
+[Android Reference http://developer.android.com/reference/android/hardware/SensorEvent.html]
+
+* *Name:* edu.mit.media.funf.probe.builtin.GravitySensorProbe
+* *Required Permissions:* none
+* *Required Features:* android.hardware.sensor.accelerometer, android.hardware.sensor.gyroscope
+* *Parameters:* 
+	* DURATION (default 60s)
+	* PERIOD (default 3600s)
+	* START
+	* END
+* *Example Data:{
+  "TIMESTAMP": 1316125874,
+  "SENSOR": {
+    "RESOLUTION": 0.019153614,
+    "POWER": 0.23,
+    "NAME": "Gravity Sensor",
+    "VERSION": 1,
+    "TYPE": 9,
+    "MAXIMUM_RANGE": 19.6133,
+    "VENDOR": "Google Inc."
+  },
+  "ACCURACY": [
+    3,
+    3
+  ],
+  "X": [
+    -0.31413803,
+    -0.31413803
+  ],
+  "Y": [
+    -0.19617876,
+    -0.19617876
+  ],
+  "Z": [
+    9.716458,
+    9.716458
+  ],
+  "EVENT_TIMESTAMP": [
+    151028165470000,
+    151028165470000
+  ]
+}
+
+
+== Linear Acceleration Sensor ==
+Records a three dimensional vector indicating acceleration along each device axis, not including gravity. All values have units of m/s^2. The coordinate system is the same as is used by the acceleration sensor.  
+
+The output of the accelerometer, gravity and linear-acceleration sensors obey the following relation:
+acceleration = gravity + linear-acceleration
+
+[Android Reference http://developer.android.com/reference/android/hardware/SensorEvent.html]
+
+* *Name:* edu.mit.media.funf.probe.builtin.GravitySensorProbe
+* *Required Permissions:* none
+* *Required Features:* android.hardware.sensor.accelerometer, android.hardware.sensor.gyroscope
+* *Parameters:* 
+	* DURATION (default 60s)
+	* PERIOD (default 3600s)
+	* START
+	* END
+* *Example Data:
+{{{
+{
+  "SENSOR": {
+    "RESOLUTION": 0.019153614,
+    "POWER": 0.23,
+    "NAME": "Linear Acceleration Sensor",
+    "VERSION": 1,
+    "TYPE": 10,
+    "MAXIMUM_RANGE": 19.6133,
+    "VENDOR": "Google Inc."
+  },
+  "ACCURACY": [
+    3,
+    3,
+    3
+  ],
+  "Y": [
+    -0.011546448,
+    -0.011546448,
+    -0.011546448
+  ],
+  "TIMESTAMP": 1316125877,
+  "X": [
+    -0.007435143,
+    -0.007435143,
+    -0.007435143
+  ],
+  "EVENT_TIMESTAMP": [
+    151031141567000,
+    151031141567000,
+    151031141567000
+  ],
+  "Z": [
+    -0.029112816,
+    -0.029112816,
+    -0.029112816
+  ]
+}
+
+}}}
+
+== Gyroscope Sensor ==
+Measures angular speed around each axis.  
+
+All values are in radians/second and measure the rate of rotation around the X, Y and Z axis. 
+The coordinate system is the same as is used for the acceleration sensor. 
+Rotation is positive in the counter-clockwise direction. That is, an observer looking from some positive location on the x, y. or z axis at a device positioned on the origin would report positive rotation if the device appeared to be rotating counter clockwise. 
+Note that this is the standard mathematical definition of positive rotation and does not agree with the definition of roll given earlier.
+
+[Android Reference http://developer.android.com/reference/android/hardware/SensorEvent.html]
+
+* *Name:* edu.mit.media.funf.probe.builtin.GyroscopeSensorProbe
+* *Required Permissions:* none
+* *Required Features:* android.hardware.sensor.gyroscope
+* *Parameters:* 
+	* DURATION (default 60s)
+	* PERIOD (default 3600s)
+	* START
+	* END
+* *Example Data:
+{{{
+{
+  "SENSOR": {
+    "RESOLUTION": 0.0012217305,
+    "POWER": 6.1,
+    "NAME": "K3G Gyroscope sensor",
+    "VERSION": 1,
+    "TYPE": 4,
+    "MAXIMUM_RANGE": 34.906586,
+    "VENDOR": "STMicroelectronics"
+  },
+  "ACCURACY": [
+    0,
+    0,
+    0
+  ],
+  "Y": [
+    0.030543262,
+    0.030543262,
+    0.034208454
+  ],
+  "TIMESTAMP": 1316125928,
+  "X": [
+    0.021991149,
+    0.021991149,
+    0.018325957
+  ],
+  "EVENT_TIMESTAMP": [
+    151081819673000,
+    151081819673000,
+    151082442978000
+  ],
+  "Z": [
+    -0.02565634,
+    -0.02565634,
+    -0.02076942
+  ]
+}
+
+
+}}}
+
+== Orientation Sensor ==
+Measures orientation of device.  
+
+All values are angles in degrees.
+Azimuth, angle between the magnetic north direction and the y-axis, around the z-axis (0 to 359). 0=North, 90=East, 180=South, 270=West
+Pitch, rotation around x-axis (-180 to 180), with positive values when the z-axis moves toward the y-axis.
+Roll, rotation around y-axis (-90 to 90), with positive values when the x-axis moves toward the z-axis.
+Note: This definition is different from yaw, pitch and roll used in aviation where the X axis is along the long side of the plane (tail to nose).
+Note: This sensor type exists for legacy reasons, please use getRotationMatrix() in conjunction with remapCoordinateSystem() and getOrientation() to compute these values instead.
+Important note: For historical reasons the roll angle is positive in the clockwise direction (mathematically speaking, it should be positive in the counter-clockwise direction).
+
+[Android Reference http://developer.android.com/reference/android/hardware/SensorEvent.html]
+
+* *Name:* edu.mit.media.funf.probe.builtin.OrientationSensorProbe
+* *Required Permissions:* none
+* *Required Features:* android.hardware.sensor.gyroscope
+* *Parameters:* 
+	* DURATION (default 60s)
+	* PERIOD (default 3600s)
+	* START
+	* END
+* *Example Data:
+{{{
+{
+  "TIMESTAMP": 1316125934,
+  "SENSOR": {
+    "RESOLUTION": 0.015625,
+    "POWER": 7.8,
+    "NAME": "AK8973 Orientation sensor",
+    "VERSION": 1,
+    "TYPE": 3,
+    "MAXIMUM_RANGE": 360.0,
+    "VENDOR": "Asahi Kasei Microdevices"
+  },
+  "ACCURACY": [
+    2,
+    2,
+    2
+  ],
+  "AZIMUTH": [
+    149.95313,
+    149.95313,
+    149.875
+  ],
+  "PITCH": [
+    1.484375,
+    1.484375,
+    1.453125
+  ],
+  "ROLL": [
+    -1.796875,
+    -1.796875,
+    -2.046875
+  ],
+  "EVENT_TIMESTAMP": [
+    151087905209000,
+    151087905209000,
+    151088155342000
+  ]
+}
+
+}}}
+
+
+== Rotation Vector Sensor ==
+== Activity ==
+
+= Sensors =
+== Light Sensor ==
+== Magnetic Field Sensor ==
+== Pressure Sensor ==
+== Proximity Sensor ==
+== Temperature Sensor ==
+
+= Phone Info =
+== Android Info ==
+== Battery ==
+== Hardware Info ==
+== Time Offset ==
+== Telephony ==
+
+= Environment/Location =
+== Bluetooth ==
+== Wifi ==
+== Location ==
+
+= Communication =
+== Contact ==
+== Call Log ==
+== SMS ==
+
+= Behavior =
+== Running Applications ==
+== Applications ==
+== Screen ==
+== Browser Bookmarks ==
+== Browser Searches ==
+== Videos ==
+== Audio Files ==
+== Images ==
+	
+	
+
