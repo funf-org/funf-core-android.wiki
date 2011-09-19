@@ -4,10 +4,10 @@ Below are the list of probes that come bundled with the Funf framework.
 <wiki:toc max_depth="2" />
 
 ===Common Parameters===
-* *DURATION* - Minimum length of time probe will run (seconds)
-* *PERIOD* - Length of time between probe runs (seconds)
-* *START* - Date after which probe is allowed to run (unix timestamp, seconds since epoch)
-* *END* - Date before which probe is allowed to run (unix timestamp, seconds since epoch)
+	* *DURATION* - Minimum length of time probe will run (seconds)
+	* *PERIOD* - Length of time between probe runs (seconds)
+	* *START* - Date after which probe is allowed to run (unix timestamp, seconds since epoch)
+	* *END* - Date before which probe is allowed to run (unix timestamp, seconds since epoch)
 
 
 = Motion =
@@ -16,15 +16,15 @@ Measures the acceleration applied to the device.  All values are in SI units (m/
 
 More information in the [Android Reference http://developer.android.com/reference/android/hardware/SensorEvent.html]
 
-* *Name:* edu.mit.media.funf.probe.builtin.AccelerometerSensorProbe
-* *Required Permissions:* none
-* *Required Features:* android.hardware.sensor.accelerometer
-* *Parameters:* 
-	* DURATION (default 60s)
-	* PERIOD (default 3600s)
-	* START
-	* END
-* *Example Data:*
+	* *Name:* edu.mit.media.funf.probe.builtin.AccelerometerSensorProbe
+	* *Required Permissions:* none
+	* *Required Features:* android.hardware.sensor.accelerometer
+	* *Parameters:* 
+		* DURATION (default 60s)
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1315975642,
