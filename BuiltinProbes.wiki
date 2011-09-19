@@ -16,9 +16,9 @@ Measures the acceleration applied to the device.  All values are in SI units (m/
 
 More information in the [http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
 
-	* *Name:* edu.mit.media.funf.probe.builtin.AccelerometerSensorProbe
+	* *Name:* `edu.mit.media.funf.probe.builtin.AccelerometerSensorProbe`
 	* *Required Permissions:* none
-	* *Required Features:* android.hardware.sensor.accelerometer
+	* *Required Features:* `android.hardware.sensor.accelerometer`
 	* *Parameters:* 
 		* DURATION (default 60s)
 		* PERIOD (default 3600s)
@@ -66,9 +66,9 @@ A three dimensional vector indicating the direction and magnitude of gravity. Un
 Note: When the device is at rest, the output of the gravity sensor should be identical to that of the accelerometer.
 [http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
 
-	* *Name:* edu.mit.media.funf.probe.builtin.GravitySensorProbe
+	* *Name:* `edu.mit.media.funf.probe.builtin.GravitySensorProbe`
 	* *Required Permissions:* none
-	* *Required Features:* android.hardware.sensor.accelerometer, android.hardware.sensor.gyroscope
+	* *Required Features:* `android.hardware.sensor.accelerometer`, `android.hardware.sensor.gyroscope`
 	* *Parameters:* 
 		* DURATION (default 60s)
 		* PERIOD (default 3600s)
@@ -119,9 +119,9 @@ acceleration = gravity + linear-acceleration
 
 [http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
 
-	* *Name:* edu.mit.media.funf.probe.builtin.GravitySensorProbe
+	* *Name:* `edu.mit.media.funf.probe.builtin.GravitySensorProbe`
 	* *Required Permissions:* none
-	* *Required Features:* android.hardware.sensor.accelerometer, android.hardware.sensor.gyroscope
+	* *Required Features:* `android.hardware.sensor.accelerometer`, `android.hardware.sensor.gyroscope`
 	* *Parameters:* 
 		* DURATION (default 60s)
 		* PERIOD (default 3600s)
@@ -179,9 +179,9 @@ Note that this is the standard mathematical definition of positive rotation and 
 
 [http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
 
-	* *Name:* edu.mit.media.funf.probe.builtin.GyroscopeSensorProbe
+	* *Name:* `edu.mit.media.funf.probe.builtin.GyroscopeSensorProbe`
 	* *Required Permissions:* none
-	* *Required Features:* android.hardware.sensor.gyroscope
+	* *Required Features:* `android.hardware.sensor.gyroscope`
 	* *Parameters:* 
 		* DURATION (default 60s)
 		* PERIOD (default 3600s)
@@ -243,9 +243,9 @@ Important note: For historical reasons the roll angle is positive in the clockwi
 
 [http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
 
-	* *Name:* edu.mit.media.funf.probe.builtin.OrientationSensorProbe
+	* *Name:* `edu.mit.media.funf.probe.builtin.OrientationSensorProbe`
 	* *Required Permissions:* none
-	* *Required Features:* android.hardware.sensor.gyroscope
+	* *Required Features:* `android.hardware.sensor.gyroscope`
 	* *Parameters:* 
 		* DURATION (default 60s)
 		* PERIOD (default 3600s)
