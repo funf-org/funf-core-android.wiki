@@ -1,6 +1,6 @@
 #summary Probes that come packaged with Funf
 
-Below are the list of probes that come bundled with the Funf framework.
+Below are the list of probes that come bundled with the Funf framework.  Not all devices have access to the sensors or data required for any given probe.
 <wiki:toc max_depth="2" />
 
 ===Common Parameters===
@@ -319,6 +319,7 @@ Elements of the rotation vector are unitless. The x,y, and z axis are defined in
 	* *Example Data*:
 {{{
 {
+  "TIMESTAMP": 1316125897,
   "SENSOR": {
     "RESOLUTION": 5.9604645E-8,
     "POWER": 7.03,
@@ -343,7 +344,6 @@ Elements of the rotation vector are unitless. The x,y, and z axis are defined in
     0.015241201,
     0.015241201
   ],
-  "TIMESTAMP": 1316125897,
   "Z_SIN_THETA_OVER_2": [
     -0.9821749,
     -0.9821749,
@@ -380,36 +380,605 @@ Records how active the person is.  Uses the AccelerometerProbe data to calculate
 
 = Environment =
 == Light Sensor ==
-== Temperature Sensor ==
+Detects the ambient light level in SI lux units.
+
+[http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
+
+{{{
+{
+  "TIMESTAMP": 1316125846,
+  "SENSOR": {
+    "RESOLUTION": 1.0,
+    "POWER": 0.75,
+    "NAME": "GP2A Light sensor",
+    "VERSION": 1,
+    "TYPE": 5,
+    "MAXIMUM_RANGE": 3000.0,
+    "VENDOR": "Sharp"
+  },
+  "ACCURACY": [
+    0
+  ],
+  "LUX": [
+    10.0
+  ],
+  "EVENT_TIMESTAMP": [
+    150999170458000
+  ]
+}
+}}}
+
 == Proximity Sensor ==
+How far the front of the device is from an object.  
+Most implementations of this uses the light sensor and outputs a zero distance if something is against the face of the device, and a nonzero distance if nothings is against the face of the device.
+
+[http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
+
+{{{
+{
+  "TIMESTAMP": 1316125910,
+  "SENSOR": {
+    "RESOLUTION": 5.0,
+    "POWER": 0.75,
+    "NAME": "GP2A Proximity sensor",
+    "VERSION": 1,
+    "TYPE": 8,
+    "MAXIMUM_RANGE": 5.0,
+    "VENDOR": "Sharp"
+  },
+  "ACCURACY": [
+    0,
+    0,
+    0
+  ],
+  "DISTANCE": [
+    5.0,
+    0.0,
+    5.0
+  ],
+  "EVENT_TIMESTAMP": [
+    151063438896354,
+    151063437759000,
+    151063437889000
+  ]
+}
+}}}
+
 == Magnetic Field Sensor ==
+Detect the local magnetic field.  Can be used as to detect the earth's magnetic field, but may be distorted by metal objects around device.
+
+[http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
+
+{{{
+{
+  "TIMESTAMP": 1316125850,
+  "SENSOR": {
+    "RESOLUTION": 0.0625,
+    "POWER": 6.8,
+    "NAME": "AK8973 3-axis Magnetic field sensor",
+    "VERSION": 1,
+    "TYPE": 2,
+    "MAXIMUM_RANGE": 2000.0,
+    "VENDOR": "Asahi Kasei Microdevices"
+  },
+  "ACCURACY": [
+    3,
+    3
+  ],
+  "Y": [
+    -17.375,
+    -17.375
+  ],
+  "X": [
+    -6.375,
+    -6.375
+  ],
+  "EVENT_TIMESTAMP": [
+    151004165361000,
+    151004165361000
+  ],
+  "Z": [
+    -32.6875,
+    -32.6875
+  ]
+}
+}}}
+
 == Pressure Sensor ==
+Records the pressure on the touch screen of the devices.
+
+
+== Temperature Sensor ==
+Used to record temperature.  Implementation depends on the device and does not exist on all devices.  
+Some will record temperature of battery, others temperature of CPU or environment.
 
 
 
 = Device =
 == Android Info ==
-== Battery ==
-== Hardware Info ==
-== Time Offset ==
-== Telephony ==
+Information about the version of Android the device is running.
+{{{
+{
+  "TIMESTAMP": 1316125815,
+  "BUILD_NUMBER": "soju-user 2.3.4 GRJ22 121341 release-keys",
+  "FIRMWARE_VERSION": "2.3.4",
+  "SDK": 10
+}
+}}}
 
+== Battery ==
+Information about the type and current state of the battery in the device.  
+
+{{{
+{
+  "TIMESTAMP": 1316035006,
+  "icon-small": 17302188,
+  "present": true,
+  "scale": 100,
+  "level": 94,
+  "technology": "Li-ion",
+  "status": 2,
+  "voltage": 4176,
+  "plugged": 2,
+  "health": 2,
+  "temperature": 280
+}
+
+}}}
+
+== Hardware Info ==
+Details about the specific hardware the device is running, including component identifiers.
+{{{
+{
+  "TIMESTAMP": 1316035010,
+  "WIFI_MAC": "00:00:00:00:00:00",
+  "DEVICE_ID": "344031460718032",
+  "BLUETOOTH_MAC": "00:00:00:00:00:00",
+  "MODEL": "Nexus S",
+  "BRAND": "google",
+  "ANDROID_ID": "c3a5c9a115d94ea2"
+}
+}}}
+
+
+== Time Offset ==
+Checks NTP servers to determine the devices current offset from the time servers.
+{{{
+{
+  "TIMESTAMP": 1316125834,
+  "TIME_OFFSET": -0.06
+}
+}}}
+
+
+== Telephony ==
+Records telephony hardware, software, and account information.
+
+{{{
+{
+  "TIMESTAMP": 1316125829,
+  "NETWORK_OPERATOR": "310410",
+  "SUBSCRIBER_ID": "310410000000000",
+  "SIM_OPERATOR": "310410",
+  "HAS_ICC_CARD": true,
+  "SIM_OPERATOR_NAME": "AT\u0026T",
+  "VOICEMAIL_ALPHA_TAG": "Voicemail",
+  "NETWORK_OPERATOR_NAME": "AT\u0026T",
+  "DEVICE_ID": "344031460718032",
+  "SIM_SERIAL_NUMBER": "00000000000000000000",
+  "CALL_STATE": 0,
+  "NETWORK_COUNTRY_ISO": "us",
+  "VOICEMAIL_NUMBER": "5555555555",
+  "NETWORK_TYPE": 2,
+  "LINE_1_NUMBER": "{\"ONE_WAY_HASH\":\"d812b8cf215ae80704bd4cc5926667976ba24159\"}",
+  "PHONE_TYPE": 1,
+  "SIM_STATE": 5,
+  "DEVICE_SOFTWARE_VERSION": "03",
+  "SIM_COUNTRY_ISO": "us"
+}
+}}}
 
 
 
 = Wireless Networks =
+Record information about the wireless signal environment.
+
 == Bluetooth ==
+Detects Bluetooth devices within range.
+{{{
+{
+  "TIMESTAMP": 1316011505,
+  "DEVICES": [
+    {
+      "android.bluetooth.device.extra.DEVICE": {
+        "mAddress": "00:00:00:00:00:00"
+      },
+      "android.bluetooth.device.extra.NAME": "my mouse",
+      "android.bluetooth.device.extra.RSSI": -76,
+      "android.bluetooth.device.extra.CLASS": {
+        "mClass": 3670276
+      }
+    },
+    {
+      "android.bluetooth.device.extra.DEVICE": {
+        "mAddress": "00:00:00:00:00:00"
+      },
+      "android.bluetooth.device.extra.NAME": "MacBook Pro",
+      "android.bluetooth.device.extra.RSSI": -70,
+      "android.bluetooth.device.extra.CLASS": {
+        "mClass": 3801356
+      }
+    }
+  ]
+}
+
+
+}}}
+
 == Wifi ==
+Records available wifi access points.
+{{{
+{
+  "TIMESTAMP": 1316125938,
+  "SCAN_RESULTS": [
+    {
+      "BSSID": "00:00:00:00:00:00",
+      "SSID": "WifiRouter",
+      "capabilities": "[WPA-PSK-TKIP+CCMP][WPA2-PSK-TKIP+CCMP][WPS]",
+      "frequency": 2422,
+      "level": -61
+    },
+    {
+      "BSSID": "00:00:00:00:00:00",
+      "SSID": "MyWifi",
+      "capabilities": "[WPA-PSK-TKIP][WPA2-PSK-TKIP]",
+      "frequency": 2412,
+      "level": -71
+    },
+    {
+      "BSSID": "00:00:00:00:00:00",
+      "SSID": "Home",
+      "capabilities": "[WPA-PSK-TKIP+CCMP][WPA2-PSK-TKIP+CCMP][WPS]",
+      "frequency": 2462,
+      "level": -78
+    }
+  ]
+}
+}}}
+
 == Cell ==
-
-
+Records ids for the current cell tower the device is connected to.
+{{{
+{
+  "TIMESTAMP": 1316125879,
+  "psc": -1,
+  "type": 1,
+  "cid": 22682,
+  "lac": 6012
+}
+}}}
 
 
 = Communication =
-== Contact ==
-== Call Log ==
-== SMS ==
+Record information about relationships and communication between people.
 
+== Contact ==
+Detailed information about the contacts available to the device.  Sensitive information is one way hashed to ensure user privacy.
+
+{{{
+{
+  "TIMESTAMP": 1316125952,
+  "CONTACT_DATA": [
+    {
+      "last_time_contacted": 1715907994,
+      "times_contacted": 7,
+      "display_name": "{\"ONE_WAY_HASH\":\"7b305371debcc36f47be8bfedf9ca10875d98643\"}",
+      "custom_ringtone": "",
+      "in_visible_group": 1,
+      "starred": 0,
+      "contact_id": 1038,
+      "CONTACT_DATA": [
+        {
+          "is_super_primary": 0,
+          "data_version": 8,
+          "mimetype": "vnd.android.cursor.item/photo",
+          "is_primary": 0,
+          "_id": 6917,
+          "raw_contact_id": 1030
+        },
+        {
+          "data_version": 0,
+          "data1": "{\"ONE_WAY_HASH\":\"7b305371debcc36f47be8bfedf9ca10875d98643\"}",
+          "data4": "",
+          "data5": "",
+          "data2": "{\"ONE_WAY_HASH\":\"10f6a317b6bcbdd49ec6cbe6174073736b156a3\"}",
+          "data3": "{\"ONE_WAY_HASH\":\"4beb46d36a8d0d77bfa696083bfeab4b6ee156d4\"}",
+          "data8": "",
+          "data9": "",
+          "data6": "",
+          "data7": "",
+          "data11": 3,
+          "data10": 1,
+          "mimetype": "vnd.android.cursor.item/name",
+          "_id": 6918,
+          "is_super_primary": 0,
+          "is_primary": 0,
+          "raw_contact_id": 1030
+        },
+        {
+          "is_super_primary": 0,
+          "data_version": 56,
+          "mimetype": "vnd.android.cursor.item/note",
+          "is_primary": 0,
+          "_id": 6919,
+          "data1": "{\"ONE_WAY_HASH\":\"10f6a317b6bcbdd49ec6cbe6174073736b156a3\"}",
+          "raw_contact_id": 1030
+        },
+        {
+          "data_version": 0,
+          "mimetype": "vnd.android.cursor.item/nickname",
+          "_id": 6920,
+          "data1": "",
+          "is_super_primary": 0,
+          "data2": 0,
+          "is_primary": 0,
+          "raw_contact_id": 1030
+        },
+        {
+          "data_version": 56,
+          "mimetype": "vnd.com.google.cursor.item/contact_misc",
+          "_id": 6921,
+          "is_super_primary": 0,
+          "is_primary": 0,
+          "data8": 4,
+          "data9": 5,
+          "raw_contact_id": 1030
+        },
+        {
+          "data_version": 1,
+          "mimetype": "vnd.android.cursor.item/email_v2",
+          "_id": 6922,
+          "data1": "{\"ONE_WAY_HASH\":\"b453ce4c59b89a19216ba90b06b157210bf1c502\"}",
+          "data4": "",
+          "is_super_primary": 0,
+          "data2": 3,
+          "is_primary": 1,
+          "raw_contact_id": 1030
+        },
+        {
+          "is_super_primary": 0,
+          "data_version": 56,
+          "mimetype": "vnd.android.cursor.item/group_membership",
+          "is_primary": 0,
+          "_id": 6925,
+          "data1": 1,
+          "raw_contact_id": 1030
+        },
+        {
+          "data_version": 1,
+          "mimetype": "vnd.android.cursor.item/phone_v2",
+          "_id": 9407,
+          "data1": "{\"ONE_WAY_HASH\":\"aae90a83b2d60c4f52fdbc21266e89b9ecafd4e6\"}",
+          "data4": -28678,
+          "is_super_primary": 0,
+          "data2": 1,
+          "is_primary": 0,
+          "raw_contact_id": 1030
+        },
+        {
+          "data_version": 2,
+          "mimetype": "vnd.android.cursor.item/website",
+          "_id": 9952,
+          "data1": "{\"ONE_WAY_HASH\":\"bbe90ec3f2d60c4f52fdbc2d5f6e89b9ecafd4e6\"}",
+          "is_super_primary": 0,
+          "data2": 3,
+          "is_primary": 0,
+          "raw_contact_id": 1030
+        }
+      ],
+      "photo_id": 6917,
+      "lookup": "684i3b5ad05d0b7a5fd4",
+      "send_to_voicemail": 0
+    },
+    {
+      "last_time_contacted": 0,
+      "times_contacted": 0,
+      "display_name": "{\"ONE_WAY_HASH\":\"c258fa2a27a6bbc03351f63c0bb3b0d237cc9ea5\"}",
+      "custom_ringtone": "",
+      "in_visible_group": 0,
+      "starred": 0,
+      "contact_id": 1670,
+      "CONTACT_DATA": [
+        {
+          "is_super_primary": 0,
+          "data_version": 1,
+          "mimetype": "vnd.android.cursor.item/photo",
+          "is_primary": 0,
+          "_id": 10546,
+          "raw_contact_id": 1646
+        },
+        {
+          "data_version": 0,
+          "data1": "{\"ONE_WAY_HASH\":\"c258fa2a27a6bbc03351f63c0bb3b0d237cc9ea5\"}",
+          "data4": "",
+          "data5": "",
+          "data2": "{\"ONE_WAY_HASH\":\"60b543bfaaf4e1677077510d003f94bafdf0c999\"}",
+          "data3": "{\"ONE_WAY_HASH\":\"388e376d033973dbb8fdc0f9ee05cc8e7ed010cd\"}",
+          "data8": "",
+          "data9": "",
+          "data6": "",
+          "data7": "",
+          "data11": 3,
+          "data10": 1,
+          "mimetype": "vnd.android.cursor.item/name",
+          "_id": 10547,
+          "is_super_primary": 0,
+          "is_primary": 0,
+          "raw_contact_id": 1646
+        },
+        {
+          "is_super_primary": 0,
+          "data_version": 0,
+          "mimetype": "vnd.android.cursor.item/note",
+          "is_primary": 0,
+          "_id": 10548,
+          "data1": "{\"ONE_WAY_HASH\":\"\"}",
+          "raw_contact_id": 1646
+        },
+        {
+          "data_version": 0,
+          "mimetype": "vnd.android.cursor.item/nickname",
+          "_id": 10549,
+          "data1": "",
+          "is_super_primary": 0,
+          "data2": 0,
+          "is_primary": 0,
+          "raw_contact_id": 1646
+        },
+        {
+          "data_version": 0,
+          "mimetype": "vnd.com.google.cursor.item/contact_misc",
+          "_id": 10550,
+          "is_super_primary": 0,
+          "is_primary": 0,
+          "data8": 4,
+          "data9": 5,
+          "raw_contact_id": 1646
+        },
+        {
+          "data_version": 1,
+          "mimetype": "vnd.android.cursor.item/email_v2",
+          "_id": 10551,
+          "data1": "{\"ONE_WAY_HASH\":\"7f16fca20788f7fa944bfd8547455cd7aac894d2\"}",
+          "data4": "",
+          "is_super_primary": 0,
+          "data2": 3,
+          "is_primary": 1,
+          "raw_contact_id": 1646
+        }
+      ],
+      "photo_id": 10546,
+      "lookup": "684ic305f0709a5cc9f",
+      "send_to_voicemail": 0
+    }
+  ]
+}
+}}}
+
+== Call Log ==
+Records the calls that are made by the device.  Sensitive information is normalized and hashed consistently and can be compared to contacts on this device, or with other devices.
+
+{{{
+{
+  "TIMESTAMP": 1314737856,
+  "CALLS": [
+    {
+      "duration": 35,
+      "numbertype": "{\"ONE_WAY_HASH\":\"da4b9237bacccdf19c0760cab7aec4a8359010b0\"}",
+      "_id": 1744,
+      "numberlabel": "",
+      "name": "{\"ONE_WAY_HASH\":\"9e2a6962a1f0b97df0897656c74e3b5cb65b8692\"}",
+      "number": "{\"ONE_WAY_HASH\":\"3e432ffc629a38f8d11ee9550f76884abe66ba4b\"}",
+      "date": 1314737856980,
+      "type": 2
+    },
+    {
+      "duration": 160,
+      "numbertype": "{\"ONE_WAY_HASH\":\"da4b9237bacccdf19c0760cab7aec4a8359010b0\"}",
+      "_id": 1743,
+      "numberlabel": "",
+      "name": "{\"ONE_WAY_HASH\":\"2d54779163d21f957c80990d0d562f41f63c0cf5\"}",
+      "number": "{\"ONE_WAY_HASH\":\"91009d91747611eda5a382d727370fea84f52d32\"}",
+      "date": 1314726289567,
+      "type": 1
+    },
+    {
+      "duration": 128,
+      "numbertype": "{\"ONE_WAY_HASH\":\"da4b9237bacccdf19c0760cab7aec4a8359010b0\"}",
+      "_id": 1742,
+      "numberlabel": "",
+      "name": "{\"ONE_WAY_HASH\":\"2d54779163d21f957c80990d0d562f41f63c0cf5\"}",
+      "number": "{\"ONE_WAY_HASH\":\"91009d91747611eda5a382d727370fea84f52d32\"}",
+      "date": 1314717601664,
+      "type": 1
+    },
+    {
+      "duration": 155,
+      "numbertype": "{\"ONE_WAY_HASH\":\"da4b9237bacccdf19c0760cab7aec4a8359010b0\"}",
+      "_id": 1741,
+      "numberlabel": "",
+      "name": "{\"ONE_WAY_HASH\":\"2d54779163d21f957c80990d0d562f41f63c0cf5\"}",
+      "number": "{\"ONE_WAY_HASH\":\"91009d91747611eda5a382d727370fea84f52d32\"}",
+      "date": 1314716019980,
+      "type": 1
+    },
+    {
+      "duration": 249,
+      "numbertype": "{\"ONE_WAY_HASH\":\"b6589fc6ab0dc82cf12099d1c2d40ab994e8410c\"}",
+      "_id": 1740,
+      "numberlabel": "",
+      "name": "",
+      "number": "{\"ONE_WAY_HASH\":\"b852acac1928ed61c4e0744b9a3b67ca1baa6c0a\"}",
+      "date": 1314715573010,
+      "type": 2
+    }
+  ]
+}
+}}}
+
+== SMS ==
+Messages sent and received by this device using SMS.  Sensitive data is hashed for user privacy.
+{{{
+{
+  "TIMESTAMP": 1316012728,
+  "MESSAGES": [
+    {
+      "body": "{\"ONE_WAY_HASH\":\"fdafac7beb27ed0894bd95b6097ebd7748264b06\"}",
+      "person": "",
+      "protocol": 0,
+      "address": "{\"ONE_WAY_HASH\":\"ae8c29c470ada4a70511cead2f5ba03eac7d5129\"}",
+      "status": -1,
+      "subject": "",
+      "read": true,
+      "locked": false,
+      "type": 2,
+      "date": 1316012728602,
+      "thread_id": 102,
+      "reply_path_present": false
+    },
+    {
+      "body": "{\"ONE_WAY_HASH\":\"6043aca4dd1122b3c9109522e0ec4f8e2710299b\"}",
+      "person": "{\"ONE_WAY_HASH\":\"b93caee71a9d214d0bbbc5622ea29507e3b8a7a\"}",
+      "protocol": 0,
+      "address": "{\"ONE_WAY_HASH\":\"ae8c29c470ada4a70511cead2f5ba03eac7d5129\"}",
+      "status": -1,
+      "service_center": "+12404492157",
+      "subject": "",
+      "read": true,
+      "locked": false,
+      "type": 1,
+      "date": 1316011523937,
+      "thread_id": 102,
+      "reply_path_present": false
+    },
+    {
+      "body": "{\"ONE_WAY_HASH\":\"4a26672f95fedbcddbb06a09883d2a38924a5d3b\"}",
+      "person": "{\"ONE_WAY_HASH\":\"8d25b4c973c5dafa021036664b080a79e0bb69a0\"}",
+      "protocol": 0,
+      "address": "{\"ONE_WAY_HASH\":\"3c1402eab5e74768e154d7d54cf907d19b79d7b4\"}",
+      "status": -1,
+      "service_center": "+12404492157",
+      "subject": "",
+      "read": true,
+      "locked": false,
+      "type": 1,
+      "date": 1315924277556,
+      "thread_id": 1,
+      "reply_path_present": false
+    }
+  ]
+}
+}}}
 
 
 
