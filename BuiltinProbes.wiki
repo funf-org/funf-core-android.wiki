@@ -64,17 +64,19 @@ More information in the [http://developer.android.com/reference/android/hardware
 A three dimensional vector indicating the direction and magnitude of gravity. Units are m/s^2. The coordinate system is the same as is used by the acceleration sensor.
 
 Note: When the device is at rest, the output of the gravity sensor should be identical to that of the accelerometer.
-[Android Reference http://developer.android.com/reference/android/hardware/SensorEvent.html]
+[http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
 
-* *Name:* edu.mit.media.funf.probe.builtin.GravitySensorProbe
-* *Required Permissions:* none
-* *Required Features:* android.hardware.sensor.accelerometer, android.hardware.sensor.gyroscope
-* *Parameters:* 
-	* DURATION (default 60s)
-	* PERIOD (default 3600s)
-	* START
-	* END
-* *Example Data:{
+	* *Name:* edu.mit.media.funf.probe.builtin.GravitySensorProbe
+	* *Required Permissions:* none
+	* *Required Features:* android.hardware.sensor.accelerometer, android.hardware.sensor.gyroscope
+	* *Parameters:* 
+		* DURATION (default 60s)
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:
+{{{
+{
   "TIMESTAMP": 1316125874,
   "SENSOR": {
     "RESOLUTION": 0.019153614,
@@ -106,6 +108,7 @@ Note: When the device is at rest, the output of the gravity sensor should be ide
     151028165470000
   ]
 }
+}}}
 
 
 == Linear Acceleration Sensor ==
@@ -114,17 +117,17 @@ Records a three dimensional vector indicating acceleration along each device axi
 The output of the accelerometer, gravity and linear-acceleration sensors obey the following relation:
 acceleration = gravity + linear-acceleration
 
-[Android Reference http://developer.android.com/reference/android/hardware/SensorEvent.html]
+[http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
 
-* *Name:* edu.mit.media.funf.probe.builtin.GravitySensorProbe
-* *Required Permissions:* none
-* *Required Features:* android.hardware.sensor.accelerometer, android.hardware.sensor.gyroscope
-* *Parameters:* 
-	* DURATION (default 60s)
-	* PERIOD (default 3600s)
-	* START
-	* END
-* *Example Data:
+	* *Name:* edu.mit.media.funf.probe.builtin.GravitySensorProbe
+	* *Required Permissions:* none
+	* *Required Features:* android.hardware.sensor.accelerometer, android.hardware.sensor.gyroscope
+	* *Parameters:* 
+		* DURATION (default 60s)
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:
 {{{
 {
   "SENSOR": {
@@ -174,17 +177,17 @@ The coordinate system is the same as is used for the acceleration sensor.
 Rotation is positive in the counter-clockwise direction. That is, an observer looking from some positive location on the x, y. or z axis at a device positioned on the origin would report positive rotation if the device appeared to be rotating counter clockwise. 
 Note that this is the standard mathematical definition of positive rotation and does not agree with the definition of roll given earlier.
 
-[Android Reference http://developer.android.com/reference/android/hardware/SensorEvent.html]
+[http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
 
-* *Name:* edu.mit.media.funf.probe.builtin.GyroscopeSensorProbe
-* *Required Permissions:* none
-* *Required Features:* android.hardware.sensor.gyroscope
-* *Parameters:* 
-	* DURATION (default 60s)
-	* PERIOD (default 3600s)
-	* START
-	* END
-* *Example Data:
+	* *Name:* edu.mit.media.funf.probe.builtin.GyroscopeSensorProbe
+	* *Required Permissions:* none
+	* *Required Features:* android.hardware.sensor.gyroscope
+	* *Parameters:* 
+		* DURATION (default 60s)
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:
 {{{
 {
   "SENSOR": {
@@ -238,17 +241,17 @@ Note: This definition is different from yaw, pitch and roll used in aviation whe
 Note: This sensor type exists for legacy reasons, please use getRotationMatrix() in conjunction with remapCoordinateSystem() and getOrientation() to compute these values instead.
 Important note: For historical reasons the roll angle is positive in the clockwise direction (mathematically speaking, it should be positive in the counter-clockwise direction).
 
-[Android Reference http://developer.android.com/reference/android/hardware/SensorEvent.html]
+[http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
 
-* *Name:* edu.mit.media.funf.probe.builtin.OrientationSensorProbe
-* *Required Permissions:* none
-* *Required Features:* android.hardware.sensor.gyroscope
-* *Parameters:* 
-	* DURATION (default 60s)
-	* PERIOD (default 3600s)
-	* START
-	* END
-* *Example Data:
+	* *Name:* edu.mit.media.funf.probe.builtin.OrientationSensorProbe
+	* *Required Permissions:* none
+	* *Required Features:* android.hardware.sensor.gyroscope
+	* *Parameters:* 
+		* DURATION (default 60s)
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:
 {{{
 {
   "TIMESTAMP": 1316125934,
@@ -311,6 +314,7 @@ Important note: For historical reasons the roll angle is positive in the clockwi
 = Environment/Location =
 == Bluetooth ==
 == Wifi ==
+== Cell ==
 == Location ==
 
 = Communication =
