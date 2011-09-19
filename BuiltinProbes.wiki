@@ -234,11 +234,14 @@ Note that this is the standard mathematical definition of positive rotation and 
 Measures orientation of device.  
 
 All values are angles in degrees.
-Azimuth, angle between the magnetic north direction and the y-axis, around the z-axis (0 to 359). 0=North, 90=East, 180=South, 270=West
-Pitch, rotation around x-axis (-180 to 180), with positive values when the z-axis moves toward the y-axis.
-Roll, rotation around y-axis (-90 to 90), with positive values when the x-axis moves toward the z-axis.
+	* Azimuth, angle between the magnetic north direction and the y-axis, around the z-axis (0 to 359). 0=North, 90=East, 180=South, 270=West
+	* Pitch, rotation around x-axis (-180 to 180), with positive values when the z-axis moves toward the y-axis.
+	* Roll, rotation around y-axis (-90 to 90), with positive values when the x-axis moves toward the z-axis.
+
 Note: This definition is different from yaw, pitch and roll used in aviation where the X axis is along the long side of the plane (tail to nose).
+
 Note: This sensor type exists for legacy reasons, please use getRotationMatrix() in conjunction with remapCoordinateSystem() and getOrientation() to compute these values instead.
+
 Important note: For historical reasons the roll angle is positive in the clockwise direction (mathematically speaking, it should be positive in the counter-clockwise direction).
 
 [http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
