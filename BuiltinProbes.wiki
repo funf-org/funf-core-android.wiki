@@ -371,7 +371,24 @@ Elements of the rotation vector are unitless. The x,y, and z axis are defined in
 }}}
 
 == Activity ==
+Records how active the person is.  Uses the AccelerometerProbe data to calculate how many intervals the variance of a device's acceleration is above a certain threshold.  Intervals are 1 seconds long.
 
+	* *Name:* `edu.mit.media.funf.probe.builtin.ActivityProbe`
+	* *Required Permissions:* none
+	* *Required Features:* `android.hardware.sensor.accelerometer`
+	* *Parameters:* 
+		* DURATION (default 5s)
+		* PERIOD (default 60s)
+		* START
+		* END
+	* *Example Data*:
+{{{
+{
+  "TIMESTAMP": 1316126,
+  "ACTIVE_INTERVALS": 3,
+  "TOTAL_INTERVALS": 5
+}
+}}}
 
 = Sensors =
 == Light Sensor ==
