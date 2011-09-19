@@ -14,7 +14,7 @@ Below are the list of probes that come bundled with the Funf framework.
 == Accelerometer Sensor ==
 Measures the acceleration applied to the device.  All values are in SI units (m/s^2).
 
-More information in the [Android Reference http://developer.android.com/reference/android/hardware/SensorEvent.html]
+More information in the [http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
 
 	* *Name:* edu.mit.media.funf.probe.builtin.AccelerometerSensorProbe
 	* *Required Permissions:* none
@@ -329,4 +329,3 @@ Important note: For historical reasons the roll angle is positive in the clockwi
 == Images ==
 	
 	
-
