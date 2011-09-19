@@ -74,7 +74,7 @@ Note: When the device is at rest, the output of the gravity sensor should be ide
 		* PERIOD (default 3600s)
 		* START
 		* END
-	* *Example Data:
+	* *Example Data*:
 {{{
 {
   "TIMESTAMP": 1316125874,
@@ -127,7 +127,7 @@ acceleration = gravity + linear-acceleration
 		* PERIOD (default 3600s)
 		* START
 		* END
-	* *Example Data:
+	* *Example Data*:
 {{{
 {
   "SENSOR": {
@@ -187,7 +187,7 @@ Note that this is the standard mathematical definition of positive rotation and 
 		* PERIOD (default 3600s)
 		* START
 		* END
-	* *Example Data:
+	* *Example Data*:
 {{{
 {
   "SENSOR": {
@@ -251,7 +251,7 @@ Important note: For historical reasons the roll angle is positive in the clockwi
 		* PERIOD (default 3600s)
 		* START
 		* END
-	* *Example Data:
+	* *Example Data*:
 {{{
 {
   "TIMESTAMP": 1316125934,
