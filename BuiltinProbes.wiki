@@ -387,7 +387,7 @@ Records how active the person is.  Uses the AccelerometerProbe data to calculate
 
 
 
-= Phone Info =
+= Device =
 == Android Info ==
 == Battery ==
 == Hardware Info ==
