@@ -383,7 +383,16 @@ Records how active the person is.  Uses the AccelerometerProbe data to calculate
 Detects the ambient light level in SI lux units.
 
 [http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
-
+	
+	* *Name:* `edu.mit.media.funf.probe.builtin.LightSensorProbe`
+	* *Required Permissions:* none
+	* *Required Features:* `android.hardware.sensor.light`
+	* *Parameters:* 
+		* DURATION (default 60s)
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316125846,
@@ -414,6 +423,15 @@ Most implementations of this uses the light sensor and outputs a zero distance i
 
 [http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
 
+	* *Name:* `edu.mit.media.funf.probe.builtin.ProximitySensorProbe`
+	* *Required Permissions:* none
+	* *Required Features:* `android.hardware.sensor.proximity`
+	* *Parameters:* 
+		* DURATION (default 60s)
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316125910,
@@ -449,6 +467,15 @@ Detect the local magnetic field.  Can be used as to detect the earth's magnetic 
 
 [http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
 
+	* *Name:* `edu.mit.media.funf.probe.builtin.MagneticFieldSensorProbe`
+	* *Required Permissions:* none
+	* *Required Features:* `android.hardware.sensor.compass`
+	* *Parameters:* 
+		* DURATION (default 60s)
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316125850,
@@ -487,16 +514,40 @@ Detect the local magnetic field.  Can be used as to detect the earth's magnetic 
 == Pressure Sensor ==
 Records the pressure on the touch screen of the devices.
 
+	* *Name:* `edu.mit.media.funf.probe.builtin.PressureSensorProbe`
+	* *Required Permissions:* none
+	* *Required Features:* varies
+	* *Parameters:* 
+		* DURATION (default 60s)
+		* PERIOD (default 3600s)
+		* START
+		* END
 
 == Temperature Sensor ==
 Used to record temperature.  Implementation depends on the device and does not exist on all devices.  
 Some will record temperature of battery, others temperature of CPU or environment.
 
-
+	* *Name:* `edu.mit.media.funf.probe.builtin.TemperatureSensorProbe`
+	* *Required Permissions:* none
+	* *Required Features:* varies
+	* *Parameters:* 
+		* DURATION (default 60s)
+		* PERIOD (default 3600s)
+		* START
+		* END
 
 = Device =
 == Android Info ==
 Information about the version of Android the device is running.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.AndroidInfoProbe`
+	* *Required Permissions:* none
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316125815,
@@ -509,6 +560,14 @@ Information about the version of Android the device is running.
 == Battery ==
 Information about the type and current state of the battery in the device.  
 
+	* *Name:* `edu.mit.media.funf.probe.builtin.BatteryProbe`
+	* *Required Permissions:* `android.permission.BATTERY_STATS`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 300s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316035006,
@@ -528,6 +587,15 @@ Information about the type and current state of the battery in the device.
 
 == Hardware Info ==
 Details about the specific hardware the device is running, including component identifiers.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.HardwareInfoProbe`
+	* *Required Permissions:* `android.permission.ACCESS_WIFI_STATE`, `android.permission.BLUETOOTH`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 300s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316035010,
@@ -543,6 +611,15 @@ Details about the specific hardware the device is running, including component i
 
 == Time Offset ==
 Checks NTP servers to determine the devices current offset from the time servers.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.TimeOffsetProbe`
+	* *Required Permissions:* `android.permission.INTERNET`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 21600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316125834,
@@ -554,6 +631,14 @@ Checks NTP servers to determine the devices current offset from the time servers
 == Telephony ==
 Records telephony hardware, software, and account information.
 
+	* *Name:* `edu.mit.media.funf.probe.builtin.TelephonyProbe`
+	* *Required Permissions:* `android.permission.READ_PHONE_STATE`
+	* *Required Features:* `android.hardware.telephony`
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316125829,
@@ -585,6 +670,15 @@ Record information about the wireless signal environment.
 
 == Bluetooth ==
 Detects Bluetooth devices within range.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.BluetoothProbe`
+	* *Required Permissions:* `android.permission.BLUETOOTH`, `android.permission.BLUETOOTH_ADMIN`
+	* *Required Features:* `android.hardware.bluetooth`
+	* *Parameters:* 
+		* PERIOD (default 300s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316011505,
@@ -617,6 +711,15 @@ Detects Bluetooth devices within range.
 
 == Wifi ==
 Records available wifi access points.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.WifiProbe`
+	* *Required Permissions:* `android.permission.ACCESS_WIFI_STATE`, `android.permission.CHANGE_WIFI_STATE`
+	* *Required Features:* `android.hardware.wifi`
+	* *Parameters:* 
+		* PERIOD (default 1200s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316125938,
@@ -648,6 +751,15 @@ Records available wifi access points.
 
 == Cell ==
 Records ids for the current cell tower the device is connected to.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.CellProbe`
+	* *Required Permissions:* `android.permission.ACCESS_COARSE_LOCATION`
+	* *Required Features:* `android.hardware.telephony`
+	* *Parameters:* 
+		* PERIOD (default 1200s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316125879,
@@ -665,6 +777,15 @@ Record information about relationships and communication between people.
 == Contact ==
 Detailed information about the contacts available to the device.  Sensitive information is one way hashed to ensure user privacy.
 
+	* *Name:* `edu.mit.media.funf.probe.builtin.ContactProbe`
+	* *Required Permissions:* `android.permission.READ_CONTACTS`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+		* FULL - If true, probe will return all contacts, otherwise return contacts that have changed since the most recent scan (default false)
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316125952,
@@ -868,6 +989,14 @@ Detailed information about the contacts available to the device.  Sensitive info
 == Call Log ==
 Records the calls that are made by the device.  Sensitive information is normalized and hashed consistently and can be compared to contacts on this device, or with other devices.
 
+	* *Name:* `edu.mit.media.funf.probe.builtin.CallLogProbe`
+	* *Required Permissions:* `android.permission.READ_CONTACTS`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1314737856,
@@ -928,6 +1057,15 @@ Records the calls that are made by the device.  Sensitive information is normali
 
 == SMS ==
 Messages sent and received by this device using SMS.  Sensitive data is hashed for user privacy.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.SMSProbe`
+	* *Required Permissions:* `android.permission.READ_SMS`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316012728,
@@ -987,6 +1125,15 @@ Information about user behavior on their device.
 
 == Running Applications ==
 The current running stack of applications.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.RunningApplicationsProbe`
+	* *Required Permissions:* `android.permission.GET_TASKS`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316125889,
@@ -1037,6 +1184,15 @@ The current running stack of applications.
 
 == Applications ==
 What applications are installed on the device. Also specifies applications that were uninstalled.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.ApplicationsProbe`
+	* *Required Permissions:* none
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316125944,
@@ -1107,6 +1263,14 @@ What applications are installed on the device. Also specifies applications that 
 
 == Screen ==
 Records when the screen turns off and on.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.ScreenProbe`
+	* *Required Permissions:* none
+	* *Required Features:* none
+	* *Parameters:* 
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316129309,
@@ -1116,6 +1280,16 @@ Records when the screen turns off and on.
 
 
 == Browser Bookmarks ==
+Records the bookmarks stored in the browser.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.BrowserBookmarksProbe`
+	* *Required Permissions:* `android.permission.READ_HISTORY_BOOKMARKS`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316046146,
@@ -1152,6 +1326,16 @@ Records when the screen turns off and on.
 }}}
 
 == Browser Searches ==
+Records the searches made in the browser.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.BrowserSearchesProbe`
+	* *Required Permissions:* `android.permission.READ_HISTORY_BOOKMARKS`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316046124,
@@ -1174,8 +1358,19 @@ Records when the screen turns off and on.
   ]
 }
 }}}
+
+
 == Videos ==
-Video files on the device.
+Information about video files on the device.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.VideosProbe`
+	* *Required Permissions:* none
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1314900176,
@@ -1225,7 +1420,16 @@ Video files on the device.
 }}}
 
 == Audio Files ==
-Audio files on the device.
+Information about audio files on the device.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.AudioFilesProbe`
+	* *Required Permissions:* none
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1311937,
@@ -1275,7 +1479,16 @@ Audio files on the device.
 }}}
 
 == Images ==
-Image files on the device.
+Information about image files on the device.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.ImagesProbe`
+	* *Required Permissions:* none
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316000712,
@@ -1341,8 +1554,17 @@ Image files on the device.
 }}}
 
 == Location ==
-Device location.
+Records the most accurate location availble for the device, given device limitations and respecting battery life.
 
+	* *Name:* `edu.mit.media.funf.probe.builtin.LocationProbe`
+	* *Required Permissions:* `android.permission.ACCESS_FINE_LOCATION`, `android.permission.ACCESS_COARSE_LOCATION`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 1800s)
+		* DURATION - the max time the probe will scan before sending the best value so far (default 120s)
+		* START
+		* END
+	* *Example Data:*
 {{{
 {
   "TIMESTAMP": 1316035121,
