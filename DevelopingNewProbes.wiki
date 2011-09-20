@@ -40,6 +40,6 @@ Returns true if the probe is currently running, false otherwise.
 
 == Composing Probes ==
 Custom probes can minimize their resource usage by gathering their data from existing probes as much as possible.  
-Using existing probes allows schedules to be coordinated when gathering data.  An built-in example is the ActivityProbe, 
-which uses the AccelerometerProbe.  If data is requested from both the AccelerometerProbe and the ActivityProbe then
-the the AccelerometerProbe can coordinate both schedules.
+Using existing probes allows schedules to be coordinated when gathering data.  An built-in example is the `ActivityProbe`, 
+which uses the `AccelerometerProbe`.  If data is requested from both the `AccelerometerProbe` and the `ActivityProbe` then
+the the `AccelerometerProbe` can coordinate both schedules.
