@@ -1,10 +1,9 @@
 #summary Getting Funf to communicate with a server.
-#labels
 
 =Server Communication=
 
 Funf will download configuration and/or upload data to any server.  
-If you use the FunfCollector APK or use the built-in Funf Configured service classes for updating configuration and sending data,
+If you use the Funf Collector APK or use the built-in Funf Configured service classes for updating configuration and sending data,
 then the communication protocol for uploading data and downloading new configuration is described below.
 
 ==Config download===
