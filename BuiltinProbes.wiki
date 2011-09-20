@@ -1,4 +1,5 @@
 #summary Probes that come packaged with Funf
+#sidebar TableOfContents
 
 Below are the list of probes that come bundled with the Funf framework.  Not all devices have access to the sensors or data required for any given probe.
 <wiki:toc max_depth="2" />
