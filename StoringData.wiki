@@ -33,6 +33,8 @@ startService(i);
 What happens is dependent on the type of `Archive` that the `getArchive(String dbName)` method returns in the `DatabaseService`.  
 The default implementation of the `Archive` service behaves as follows.
 
+https://docs.google.com/drawings/pub?id=1zeaBeTLK1hHl0MWe2c_YRAVcvxQLLjMzVfFuDcyNwgA&w=817&h=349&t=.png
+
 The file is encrypted and moved to either the SD Card or the internal memory depending if the SD Card is currently available.  
 The encrypted file is given a name that includes its database name as well as a timestamp of when it was archived.
 When the file is removed from the Archive, a copy of the file is put into the backup folder on the SD Card.
