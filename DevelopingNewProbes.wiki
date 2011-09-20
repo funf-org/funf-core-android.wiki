@@ -1,5 +1,3 @@
-#summary
-#labels
 
 =Developing New Probes=
 
@@ -11,7 +9,7 @@ If you think your custom probe can be generalized, consider submitting it back t
 
 
 ==Probe Lifecycle==
-${wikiurl}/images/ProbeLifecycle.png
+https://docs.google.com/drawings/pub?id=1bWPK6pInlUztmzTsoGo0MjoZs2xybmHsoI8cs7mLGno&w=960&h=720&t=.png
 A Probe is an Android service that has been programmed with a custom lifecycle.  
 This lifecycle is designed to ease the process of creating a probe to collect data from the device.
 Many probes are long running
