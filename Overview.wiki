@@ -1,14 +1,10 @@
 #summary An overview of the features of Funf
-#labels
 
 =Overview=
 
 The Funf Library enables researchers and developers to easily and
 reliably collect and use data from Android devices.  
 
-<wiki:toc max_depth="2" />
-
-==Features==
 ===Minimize impact on user===
 Probes built using Funf coordinate with each other to reduce power and
 processor usage, and minimize the effect on the device user.
@@ -34,5 +30,3 @@ Reliably persisting data to disk, and uploading it to a server can be
 inconsistent on mobile devices.  Funf's data management services
 is robust in the face of unavailable SD cards and inconsistent network
 availability.
-
-[GettingStarted Get Started ->]
