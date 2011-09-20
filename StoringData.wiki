@@ -44,5 +44,5 @@ The default archive will keep a minimum of 10MB of backup, and a maximum equal t
 For instance if there is 200MB of free space available on the SD Card, then the archive will store a backup of up to 100MB.  Deleting files based on free space ensures that room will be made for new data, as well as for other applications.
 
 == Upload Service ==
-Collecting the data from phones can be tedious if you have to access the phones SD cards directly.  To automate this process the Upload service will scan your archive for files and periodically upload them.  The built-in HttpUploadService will POST them to a configurable URL.  
+Collecting the data from phones can be tedious if you have to access the phones SD cards directly.  To automate this process the Upload service will scan your archive for files and periodically upload them.  The built-in `HttpUploadService` will POST them to a configurable URL.  
 See the [ServerCommunication] page for details.
