@@ -1,12 +1,8 @@
-
 =Developing New Probes=
 
 The Funf system was designed to be extended to fit your needs.  If one of the built-in probes does not fit your 
 needs, a custom probe can be developed to gather any data available to the device.  
 If you think your custom probe can be generalized, consider submitting it back to the project to become a built-in probe.
-
-<wiki:toc max_depth="2" />
-
 
 ==Probe Lifecycle==
 https://docs.google.com/drawings/pub?id=1bWPK6pInlUztmzTsoGo0MjoZs2xybmHsoI8cs7mLGno&w=960&h=720&t=.png
