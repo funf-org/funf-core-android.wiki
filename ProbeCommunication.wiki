@@ -2,7 +2,7 @@
 
 =Probe Communication=
 
-The simplest method for communicating with probes is using the ProbeCommunicator class.  This class
+The simplest method for communicating with probes is using the `ProbeCommunicator` class.  This class
 contains convenience methods that help with the asynchronous nature of Probe requests.  Most developers
 will be fine using only this interface.  Please see [GettingStarted] for an example.
 
