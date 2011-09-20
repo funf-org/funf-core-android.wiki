@@ -22,7 +22,7 @@ Funf configuration is in the Json format and represents a logical data stream yo
             { "PERIOD": 604800 }
         ],
         "edu.mit.media.funf.probe.builtin.BatteryProbe": [
-            { "PERIOD": 300 }
+            {}
         ]
 	}
 }
