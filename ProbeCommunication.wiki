@@ -1,5 +1,4 @@
 #summary Details of how communication with probes occurs using broadcasts.
-#labels
 
 =Probe Communication=
 
@@ -47,7 +46,7 @@ To guarantee that client is only requesting data for their own package, and not 
 a client package must complete a nonce handshake.
 
 ===REQUEST Nonce Handshake===
-${wikiurl}/images/NonceHandshake.png
+https://docs.google.com/drawings/pub?id=1z9ha-d5BLpmSv_uyNI00hTVQrUAVf7sQ8y-MsFZtVaU&w=762&h=436&t=.png
 
 ====Client (data consumer)====
 	# Request nonce using broadcast and specifying own package
