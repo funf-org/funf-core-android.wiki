@@ -9,14 +9,15 @@ Funf configuration is in the Json format and represents a logical data stream yo
 {{{
 {	"name": "example",
 	"version":1,
-	"configUpdateUrl":"http:\/\/www.samplewebsite.com\/funfconfig"",
+	"configUpdateUrl":"http:\/\/www.samplewebsite.com\/funfconfig",
 	"configUpdatePeriod":10800,
 	"dataArchivePeriod":3600,
-	"dataUploadUrl":"http:\/\/www.samplewebsite.com\/uploadurl"",
+	"dataUploadUrl":"http:\/\/www.samplewebsite.com\/uploadurl",
 	"dataUploadPeriod":43200,
 	"dataRequests":{
 		"edu.mit.media.funf.probe.builtin.LocationProbe": [
-            { "PERIOD": 1800, "DURATION": 120 }
+            { "PERIOD": 900, "DURATION": 30 },
+            { "PERIOD": 3600, "DURATION": 120 }
         ],
         "edu.mit.media.funf.probe.builtin.HardwareInfoProbe": [
             { "PERIOD": 604800 }
