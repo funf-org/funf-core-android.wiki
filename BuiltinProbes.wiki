@@ -380,6 +380,55 @@ Records how active the person is.  Uses the AccelerometerProbe data to calculate
 
 
 = Environment =
+Discover details of the location and surroundings of the phone.
+
+== Location ==
+Records the most accurate location available for the device, given device limitations and respecting battery life.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.LocationProbe`
+	* *Required Permissions:* `android.permission.ACCESS_FINE_LOCATION`, `android.permission.ACCESS_COARSE_LOCATION`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 1800s)
+		* DURATION - the max time the probe will scan before sending the best value so far (default 120s)
+		* START
+		* END
+	* *Example Data:*
+{{{
+{
+  "TIMESTAMP": 1316035121,
+  "LOCATION": {
+    "mResults": [
+      0.0,
+      0.0
+    ],
+    "mProvider": "network",
+    "mExtras": {
+      "networkLocationType": "wifi",
+      "networkLocationSource": "cached"
+    },
+    "mDistance": 0.0,
+    "mTime": 1316035121482,
+    "mAltitude": 0.0,
+    "mLongitude": -71.08764001,
+    "mLon2": 0.0,
+    "mLon1": 0.0,
+    "mLatitude": 42.36126327000001,
+    "mLat1": 0.0,
+    "mLat2": 0.0,
+    "mInitialBearing": 0.0,
+    "mHasSpeed": false,
+    "mHasBearing": false,
+    "mHasAltitude": false,
+    "mHasAccuracy": true,
+    "mAccuracy": 52.0,
+    "mSpeed": 0.0,
+    "mBearing": 0.0
+  }
+}
+}}}
+
+
 == Light Sensor ==
 Detects the ambient light level in SI lux units.
 
@@ -1552,52 +1601,6 @@ Information about image files on the device.
 }
 
 
-}}}
-
-== Location ==
-Records the most accurate location availble for the device, given device limitations and respecting battery life.
-
-	* *Name:* `edu.mit.media.funf.probe.builtin.LocationProbe`
-	* *Required Permissions:* `android.permission.ACCESS_FINE_LOCATION`, `android.permission.ACCESS_COARSE_LOCATION`
-	* *Required Features:* none
-	* *Parameters:* 
-		* PERIOD (default 1800s)
-		* DURATION - the max time the probe will scan before sending the best value so far (default 120s)
-		* START
-		* END
-	* *Example Data:*
-{{{
-{
-  "TIMESTAMP": 1316035121,
-  "LOCATION": {
-    "mResults": [
-      0.0,
-      0.0
-    ],
-    "mProvider": "network",
-    "mExtras": {
-      "networkLocationType": "wifi",
-      "networkLocationSource": "cached"
-    },
-    "mDistance": 0.0,
-    "mTime": 1316035121482,
-    "mAltitude": 0.0,
-    "mLongitude": -71.08764001,
-    "mLon2": 0.0,
-    "mLon1": 0.0,
-    "mLatitude": 42.36126327000001,
-    "mLat1": 0.0,
-    "mLat2": 0.0,
-    "mInitialBearing": 0.0,
-    "mHasSpeed": false,
-    "mHasBearing": false,
-    "mHasAltitude": false,
-    "mHasAccuracy": true,
-    "mAccuracy": 52.0,
-    "mSpeed": 0.0,
-    "mBearing": 0.0
-  }
-}
 }}}
 
 	
