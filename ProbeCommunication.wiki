@@ -65,7 +65,7 @@ https://docs.google.com/drawings/pub?id=1z9ha-d5BLpmSv_uyNI00hTVQrUAVf7sQ8y-MsFZ
 ==Probe Protocol Specification==
 
 	* *`<funf_package>`* is edu.mit.media.hd.funf
-	* *`<probe_name>`* is the full java class name of the probe (e.g. edu.mit.media.hd.funf.probe.builtin.WifiProbe)
+	* *`<probe_name>`* is the full java class name of the probe (e.g. `edu.mit.media.hd.funf.probe.builtin.WifiProbe`)
 
 ===POLL (Request Status)===
 Request a status broadcast from all probes on the system or a specific probe.
@@ -78,30 +78,30 @@ Action is “`<funf_package>.POLL`" or "`<probe_name>.POLL`”
 A probe's current state and details about its parameters and required features and permissions.
 
 Action is “`<funf_package>.STATUS`”
-	* NAME - (string) The full name of the probe including package prefix (probe class name)
-	* DISPLAY_NAME - (string) A human readable name for the probe
-	* ENABLED - (boolean) true if the probe is currently enabled 
-	* RUNNING - (boolean) true if the probe is currently running 
-	* NEXT_RUN - (timestamp) The time of the next scheduled run for this probe.  0 if no schedule.
-	* PREVIOUS_RUN - (timestamp) The time of the most recent run of this probe.  0 if never run.
-	* REQUIRED_PERMISSIONS - (String\[\]) list of permissions needed to run this probe
-	* REQUIRED_FEATURES - (String\[\]) list of permissions needed to run this probe
-	* PARAMETERS - (Bundle\[\]) An array of bundles that represent the available parameters.  Each bundle has the following defined
-		* NAME - (String) System name for parameter
-		* DISPLAY_NAME - (String) Human readable name of probe 
-		* DEFAULT_VALUE - (Boolean, Short, Integer, Long, Float, Double, or String) the value used if no value is specified
-		* DESCRIPTION - (String) The behavior of the parameter
-	* NONCE - (long) if NONCE=true was specified in the POLL, then this will be a long value that the requester can use to make a get request.  Will only be included if requester has necessary android permissions to run probe.  The nonce value must be used immediately, as it is only valid for ten seconds.
+	* NAME - (`string`) The full name of the probe including package prefix (probe class name)
+	* DISPLAY_NAME - (`string`) A human readable name for the probe
+	* ENABLED - (`boolean`) true if the probe is currently enabled 
+	* RUNNING - (`boolean`) true if the probe is currently running 
+	* NEXT_RUN - (`timestamp`) The time of the next scheduled run for this probe.  0 if no schedule.
+	* PREVIOUS_RUN - (`timestamp`) The time of the most recent run of this probe.  0 if never run.
+	* REQUIRED_PERMISSIONS - (`String[ ]`) list of permissions needed to run this probe
+	* REQUIRED_FEATURES - (`String[ ]`) list of permissions needed to run this probe
+	* PARAMETERS - (`Bundle[ ]`) An array of bundles that represent the available parameters.  Each bundle has the following defined
+		* NAME - (`String`) System name for parameter
+		* DISPLAY_NAME - (`String`) Human readable name of probe 
+		* DEFAULT_VALUE - (`Boolean, Short, Integer, Long, Float, Double, or String`) the value used if no value is specified
+		* DESCRIPTION - (`String`) The behavior of the parameter
+	* NONCE - (`long`) if NONCE=true was specified in the POLL, then this will be a long value that the requester can use to make a get request.  Will only be included if requester has necessary android permissions to run probe.  The nonce value must be used immediately, as it is only valid for ten seconds.
 
 
 ===REQUEST (Request Data)===
 Receiver that allows others to request a data broadcast from the probe.  Probe should keep track of each requester making requests and possibly be smart about combining more than one request.
 
 Action is “`<probe_name>.REQUEST`”
-	* PACKAGE - (string) required.  the Android package name of the sender of this request.
-	* REQUEST_ID - (string) optional.  a unique id for your package to represent this set of requests
-	* REQUESTS - (Bundle[ ]) required. an array of parameter bundles that specifies the data desired by the requesting client package and therefore affects how the probe is configured.  If blank, data requests are cleared.
-	* NONCE - (long)  required.  number acquired from funf in a nonce request, used to verify the requester is who they say they are. 
+	* PACKAGE - (`string`) required.  the Android package name of the sender of this request.
+	* REQUEST_ID - (`string`) optional.  a unique id for your package to represent this set of requests
+	* REQUESTS - (`Bundle[ ]`) required. an array of parameter bundles that specifies the data desired by the requesting client package and therefore affects how the probe is configured.  If blank, data requests are cleared.
+	* NONCE - (`long`)  required.  number acquired from funf in a nonce request, used to verify the requester is who they say they are. 
 
 
 ===DATA===	
