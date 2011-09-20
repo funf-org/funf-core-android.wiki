@@ -1,5 +1,4 @@
 #summary How to configure Funf using Json files
-#labels
 
 =Configuration=
 Whether you build your own Android App or use the Funf demonstration app, you can take advantage of the built in configuration services.  
@@ -40,5 +39,5 @@ Funf configuration is in the Json format and represents a logical data stream yo
 	* *dataRequests* - (object) The collection of probe data requests. 
 		* *names* - (string) Fully qualified probe class names
 		* *values* - (array) A list of data requests.  
-			* *request* - (object) Key value pairs that represent parameters that will be sent to the probe.  You should specify the data you want to collect.  Common parameters include PERIOD, DURATION, START, and END.
+			* *request* - (object) Key value pairs that represent parameters that will be sent to the probe.  You should specify the data you want to collect.  Common parameters include PERIOD, DURATION, START, and END.  If you want to use all defaults, specify `[{}]`.  Do not leave the list empty, or nothing will be recorded.
 	
