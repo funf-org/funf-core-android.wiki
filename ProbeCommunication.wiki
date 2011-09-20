@@ -64,20 +64,20 @@ https://docs.google.com/drawings/pub?id=1z9ha-d5BLpmSv_uyNI00hTVQrUAVf7sQ8y-MsFZ
 
 ==Probe Protocol Specification==
 
-	* *<funf_package>* is edu.mit.media.hd.funf
-	* *<probe_name>* is the full java class name of the probe (e.g. edu.mit.media.hd.funf.probe.builtin.WifiProbe)
+	* *`<funf_package>`* is edu.mit.media.hd.funf
+	* *`<probe_name>`* is the full java class name of the probe (e.g. edu.mit.media.hd.funf.probe.builtin.WifiProbe)
 
 ===POLL (Request Status)===
 Request a status broadcast from all probes on the system or a specific probe.
 
-Action is “<funf_package>.POLL or <probe_name>.POLL”
+Action is “`<funf_package>.POLL`" or "`<probe_name>.POLL`”
 	* PACKAGE - (string) required.  the full package name of the Android package sending the poll
 	* NONCE - (boolean) optional.  if true the status message will include a nonce that can be used to send a REQUEST broadcast
 
 ===STATUS===
 A probe's current state and details about its parameters and required features and permissions.
 
-Action is “<funf_package>.STATUS”
+Action is “`<funf_package>.STATUS`”
 	* NAME - (string) The full name of the probe including package prefix (probe class name)
 	* DISPLAY_NAME - (string) A human readable name for the probe
 	* ENABLED - (boolean) true if the probe is currently enabled 
@@ -97,7 +97,7 @@ Action is “<funf_package>.STATUS”
 ===REQUEST (Request Data)===
 Receiver that allows others to request a data broadcast from the probe.  Probe should keep track of each requester making requests and possibly be smart about combining more than one request.
 
-Action is “<probe_name>.REQUEST”
+Action is “`<probe_name>.REQUEST`”
 	* PACKAGE - (string) required.  the Android package name of the sender of this request.
 	* REQUEST_ID - (string) optional.  a unique id for your package to represent this set of requests
 	* REQUESTS - (Bundle[ ]) required. an array of parameter bundles that specifies the data desired by the requesting client package and therefore affects how the probe is configured.  If blank, data requests are cleared.
@@ -107,6 +107,6 @@ Action is “<probe_name>.REQUEST”
 ===DATA===	
 Broadcast results of probe.  May emit more data broadcasts than requested.
 
-Action is “<probe_name>.DATA”
+Action is “`<probe_name>.DATA`”
 	* TIMESTAMP - The time at which the data was collected and broadcast 
 	* Other Values - The custom key-value data pairs the probe emits
