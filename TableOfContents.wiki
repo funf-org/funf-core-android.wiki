@@ -1,7 +1,8 @@
   * [GettingStarted Getting Started]
-  * Documentation
+  * [Overview Documentation]
     * [BuiltinProbes Built-in Probes]
     * [DevelopingNewProbes Developing New Probes]
+    * [Configuration]
     * [ServerCommunication Server Communication]
     * [StoringData Storing Data]
     * [ProcessingData Processing Data]
