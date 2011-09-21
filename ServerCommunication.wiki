@@ -13,3 +13,7 @@ Default path is ‘/config’.
 ==Data upload==
 The DATA url should support the HTTP Post operation, and allow arbitrary file uploads using a multipart form data format, and the parameter name ‘uploadedfile’.  The filename should be unique to minimize naming collisions on the server.  Only supports uploading one file per post.  
 Default path is ‘/data’.
+
+
+==Example==
+An [http://code.google.com/p/funf-open-sensing-framework/source/browse/?repo=scripts#git%2Fsimple_server example server] that supports this protocol is available in the [http://code.google.com/p/funf-open-sensing-framework/source/checkout?repo=scripts scripts repository].
