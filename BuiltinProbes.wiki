@@ -1169,7 +1169,7 @@ Records telephony hardware, software, and account information.
 
 
 
-= Device Behavior =
+= Device Interaction =
 Information about user behavior on their device.
 
 == Running Applications ==
