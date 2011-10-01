@@ -10,6 +10,507 @@ Below are the list of probes that come bundled with the Funf framework.  Not all
 	* *START* - Date after which probe is allowed to run (unix timestamp, seconds since epoch)
 	* *END* - Date before which probe is allowed to run (unix timestamp, seconds since epoch)
 
+= Positioning = 
+Use surrounding wireless signals to gather information about a device's absolute location and relative location to other devices.
+
+== Location ==
+Records the most accurate location available for the device, given device limitations and respecting battery life.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.LocationProbe`
+	* *Required Permissions:* `android.permission.ACCESS_FINE_LOCATION`, `android.permission.ACCESS_COARSE_LOCATION`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 1800s)
+		* DURATION - the max time the probe will scan before sending the best value so far (default 120s)
+		* START
+		* END
+	* *Example Data:*
+{{{
+{
+  "TIMESTAMP": 1316035121,
+  "LOCATION": {
+    "mResults": [
+      0.0,
+      0.0
+    ],
+    "mProvider": "network",
+    "mExtras": {
+      "networkLocationType": "wifi",
+      "networkLocationSource": "cached"
+    },
+    "mDistance": 0.0,
+    "mTime": 1316035121482,
+    "mAltitude": 0.0,
+    "mLongitude": -71.08764001,
+    "mLon2": 0.0,
+    "mLon1": 0.0,
+    "mLatitude": 42.36126327000001,
+    "mLat1": 0.0,
+    "mLat2": 0.0,
+    "mInitialBearing": 0.0,
+    "mHasSpeed": false,
+    "mHasBearing": false,
+    "mHasAltitude": false,
+    "mHasAccuracy": true,
+    "mAccuracy": 52.0,
+    "mSpeed": 0.0,
+    "mBearing": 0.0
+  }
+}
+}}}
+
+== Bluetooth ==
+Detects Bluetooth devices within range.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.BluetoothProbe`
+	* *Required Permissions:* `android.permission.BLUETOOTH`, `android.permission.BLUETOOTH_ADMIN`
+	* *Required Features:* `android.hardware.bluetooth`
+	* *Parameters:* 
+		* PERIOD (default 300s)
+		* START
+		* END
+	* *Example Data:*
+{{{
+{
+  "TIMESTAMP": 1316011505,
+  "DEVICES": [
+    {
+      "android.bluetooth.device.extra.DEVICE": {
+        "mAddress": "00:00:00:00:00:00"
+      },
+      "android.bluetooth.device.extra.NAME": "my mouse",
+      "android.bluetooth.device.extra.RSSI": -76,
+      "android.bluetooth.device.extra.CLASS": {
+        "mClass": 3670276
+      }
+    },
+    {
+      "android.bluetooth.device.extra.DEVICE": {
+        "mAddress": "00:00:00:00:00:00"
+      },
+      "android.bluetooth.device.extra.NAME": "MacBook Pro",
+      "android.bluetooth.device.extra.RSSI": -70,
+      "android.bluetooth.device.extra.CLASS": {
+        "mClass": 3801356
+      }
+    }
+  ]
+}
+
+
+}}}
+
+== Wifi ==
+Records available wifi access points.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.WifiProbe`
+	* *Required Permissions:* `android.permission.ACCESS_WIFI_STATE`, `android.permission.CHANGE_WIFI_STATE`
+	* *Required Features:* `android.hardware.wifi`
+	* *Parameters:* 
+		* PERIOD (default 1200s)
+		* START
+		* END
+	* *Example Data:*
+{{{
+{
+  "TIMESTAMP": 1316125938,
+  "SCAN_RESULTS": [
+    {
+      "BSSID": "00:00:00:00:00:00",
+      "SSID": "WifiRouter",
+      "capabilities": "[WPA-PSK-TKIP+CCMP][WPA2-PSK-TKIP+CCMP][WPS]",
+      "frequency": 2422,
+      "level": -61
+    },
+    {
+      "BSSID": "00:00:00:00:00:00",
+      "SSID": "MyWifi",
+      "capabilities": "[WPA-PSK-TKIP][WPA2-PSK-TKIP]",
+      "frequency": 2412,
+      "level": -71
+    },
+    {
+      "BSSID": "00:00:00:00:00:00",
+      "SSID": "Home",
+      "capabilities": "[WPA-PSK-TKIP+CCMP][WPA2-PSK-TKIP+CCMP][WPS]",
+      "frequency": 2462,
+      "level": -78
+    }
+  ]
+}
+}}}
+
+== Cell ==
+Records ids for the current cell tower the device is connected to.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.CellProbe`
+	* *Required Permissions:* `android.permission.ACCESS_COARSE_LOCATION`
+	* *Required Features:* `android.hardware.telephony`
+	* *Parameters:* 
+		* PERIOD (default 1200s)
+		* START
+		* END
+	* *Example Data:*
+{{{
+{
+  "TIMESTAMP": 1316125879,
+  "psc": -1,
+  "type": 1,
+  "cid": 22682,
+  "lac": 6012
+}
+}}}
+
+
+
+= Social = 
+Record information about relationships and communication between people.
+
+== Contact ==
+Detailed information about the contacts available to the device.  Sensitive information is one way hashed to ensure user privacy.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.ContactProbe`
+	* *Required Permissions:* `android.permission.READ_CONTACTS`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+		* FULL - If true, probe will return all contacts, otherwise return contacts that have changed since the most recent scan (default false)
+	* *Example Data:*
+{{{
+{
+  "TIMESTAMP": 1316125952,
+  "CONTACT_DATA": [
+    {
+      "last_time_contacted": 1715907994,
+      "times_contacted": 7,
+      "display_name": "{\"ONE_WAY_HASH\":\"7b305371debcc36f47be8bfedf9ca10875d98643\"}",
+      "custom_ringtone": "",
+      "in_visible_group": 1,
+      "starred": 0,
+      "contact_id": 1038,
+      "CONTACT_DATA": [
+        {
+          "is_super_primary": 0,
+          "data_version": 8,
+          "mimetype": "vnd.android.cursor.item/photo",
+          "is_primary": 0,
+          "_id": 6917,
+          "raw_contact_id": 1030
+        },
+        {
+          "data_version": 0,
+          "data1": "{\"ONE_WAY_HASH\":\"7b305371debcc36f47be8bfedf9ca10875d98643\"}",
+          "data4": "",
+          "data5": "",
+          "data2": "{\"ONE_WAY_HASH\":\"10f6a317b6bcbdd49ec6cbe6174073736b156a3\"}",
+          "data3": "{\"ONE_WAY_HASH\":\"4beb46d36a8d0d77bfa696083bfeab4b6ee156d4\"}",
+          "data8": "",
+          "data9": "",
+          "data6": "",
+          "data7": "",
+          "data11": 3,
+          "data10": 1,
+          "mimetype": "vnd.android.cursor.item/name",
+          "_id": 6918,
+          "is_super_primary": 0,
+          "is_primary": 0,
+          "raw_contact_id": 1030
+        },
+        {
+          "is_super_primary": 0,
+          "data_version": 56,
+          "mimetype": "vnd.android.cursor.item/note",
+          "is_primary": 0,
+          "_id": 6919,
+          "data1": "{\"ONE_WAY_HASH\":\"10f6a317b6bcbdd49ec6cbe6174073736b156a3\"}",
+          "raw_contact_id": 1030
+        },
+        {
+          "data_version": 0,
+          "mimetype": "vnd.android.cursor.item/nickname",
+          "_id": 6920,
+          "data1": "",
+          "is_super_primary": 0,
+          "data2": 0,
+          "is_primary": 0,
+          "raw_contact_id": 1030
+        },
+        {
+          "data_version": 56,
+          "mimetype": "vnd.com.google.cursor.item/contact_misc",
+          "_id": 6921,
+          "is_super_primary": 0,
+          "is_primary": 0,
+          "data8": 4,
+          "data9": 5,
+          "raw_contact_id": 1030
+        },
+        {
+          "data_version": 1,
+          "mimetype": "vnd.android.cursor.item/email_v2",
+          "_id": 6922,
+          "data1": "{\"ONE_WAY_HASH\":\"b453ce4c59b89a19216ba90b06b157210bf1c502\"}",
+          "data4": "",
+          "is_super_primary": 0,
+          "data2": 3,
+          "is_primary": 1,
+          "raw_contact_id": 1030
+        },
+        {
+          "is_super_primary": 0,
+          "data_version": 56,
+          "mimetype": "vnd.android.cursor.item/group_membership",
+          "is_primary": 0,
+          "_id": 6925,
+          "data1": 1,
+          "raw_contact_id": 1030
+        },
+        {
+          "data_version": 1,
+          "mimetype": "vnd.android.cursor.item/phone_v2",
+          "_id": 9407,
+          "data1": "{\"ONE_WAY_HASH\":\"aae90a83b2d60c4f52fdbc21266e89b9ecafd4e6\"}",
+          "data4": -28678,
+          "is_super_primary": 0,
+          "data2": 1,
+          "is_primary": 0,
+          "raw_contact_id": 1030
+        },
+        {
+          "data_version": 2,
+          "mimetype": "vnd.android.cursor.item/website",
+          "_id": 9952,
+          "data1": "{\"ONE_WAY_HASH\":\"bbe90ec3f2d60c4f52fdbc2d5f6e89b9ecafd4e6\"}",
+          "is_super_primary": 0,
+          "data2": 3,
+          "is_primary": 0,
+          "raw_contact_id": 1030
+        }
+      ],
+      "photo_id": 6917,
+      "lookup": "684i3b5ad05d0b7a5fd4",
+      "send_to_voicemail": 0
+    },
+    {
+      "last_time_contacted": 0,
+      "times_contacted": 0,
+      "display_name": "{\"ONE_WAY_HASH\":\"c258fa2a27a6bbc03351f63c0bb3b0d237cc9ea5\"}",
+      "custom_ringtone": "",
+      "in_visible_group": 0,
+      "starred": 0,
+      "contact_id": 1670,
+      "CONTACT_DATA": [
+        {
+          "is_super_primary": 0,
+          "data_version": 1,
+          "mimetype": "vnd.android.cursor.item/photo",
+          "is_primary": 0,
+          "_id": 10546,
+          "raw_contact_id": 1646
+        },
+        {
+          "data_version": 0,
+          "data1": "{\"ONE_WAY_HASH\":\"c258fa2a27a6bbc03351f63c0bb3b0d237cc9ea5\"}",
+          "data4": "",
+          "data5": "",
+          "data2": "{\"ONE_WAY_HASH\":\"60b543bfaaf4e1677077510d003f94bafdf0c999\"}",
+          "data3": "{\"ONE_WAY_HASH\":\"388e376d033973dbb8fdc0f9ee05cc8e7ed010cd\"}",
+          "data8": "",
+          "data9": "",
+          "data6": "",
+          "data7": "",
+          "data11": 3,
+          "data10": 1,
+          "mimetype": "vnd.android.cursor.item/name",
+          "_id": 10547,
+          "is_super_primary": 0,
+          "is_primary": 0,
+          "raw_contact_id": 1646
+        },
+        {
+          "is_super_primary": 0,
+          "data_version": 0,
+          "mimetype": "vnd.android.cursor.item/note",
+          "is_primary": 0,
+          "_id": 10548,
+          "data1": "{\"ONE_WAY_HASH\":\"\"}",
+          "raw_contact_id": 1646
+        },
+        {
+          "data_version": 0,
+          "mimetype": "vnd.android.cursor.item/nickname",
+          "_id": 10549,
+          "data1": "",
+          "is_super_primary": 0,
+          "data2": 0,
+          "is_primary": 0,
+          "raw_contact_id": 1646
+        },
+        {
+          "data_version": 0,
+          "mimetype": "vnd.com.google.cursor.item/contact_misc",
+          "_id": 10550,
+          "is_super_primary": 0,
+          "is_primary": 0,
+          "data8": 4,
+          "data9": 5,
+          "raw_contact_id": 1646
+        },
+        {
+          "data_version": 1,
+          "mimetype": "vnd.android.cursor.item/email_v2",
+          "_id": 10551,
+          "data1": "{\"ONE_WAY_HASH\":\"7f16fca20788f7fa944bfd8547455cd7aac894d2\"}",
+          "data4": "",
+          "is_super_primary": 0,
+          "data2": 3,
+          "is_primary": 1,
+          "raw_contact_id": 1646
+        }
+      ],
+      "photo_id": 10546,
+      "lookup": "684ic305f0709a5cc9f",
+      "send_to_voicemail": 0
+    }
+  ]
+}
+}}}
+
+== Call Log ==
+Records the calls that are made by the device.  Sensitive information is normalized and hashed consistently and can be compared to contacts on this device, or with other devices.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.CallLogProbe`
+	* *Required Permissions:* `android.permission.READ_CONTACTS`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
+{{{
+{
+  "TIMESTAMP": 1314737856,
+  "CALLS": [
+    {
+      "duration": 35,
+      "numbertype": "{\"ONE_WAY_HASH\":\"da4b9237bacccdf19c0760cab7aec4a8359010b0\"}",
+      "_id": 1744,
+      "numberlabel": "",
+      "name": "{\"ONE_WAY_HASH\":\"9e2a6962a1f0b97df0897656c74e3b5cb65b8692\"}",
+      "number": "{\"ONE_WAY_HASH\":\"3e432ffc629a38f8d11ee9550f76884abe66ba4b\"}",
+      "date": 1314737856980,
+      "type": 2
+    },
+    {
+      "duration": 160,
+      "numbertype": "{\"ONE_WAY_HASH\":\"da4b9237bacccdf19c0760cab7aec4a8359010b0\"}",
+      "_id": 1743,
+      "numberlabel": "",
+      "name": "{\"ONE_WAY_HASH\":\"2d54779163d21f957c80990d0d562f41f63c0cf5\"}",
+      "number": "{\"ONE_WAY_HASH\":\"91009d91747611eda5a382d727370fea84f52d32\"}",
+      "date": 1314726289567,
+      "type": 1
+    },
+    {
+      "duration": 128,
+      "numbertype": "{\"ONE_WAY_HASH\":\"da4b9237bacccdf19c0760cab7aec4a8359010b0\"}",
+      "_id": 1742,
+      "numberlabel": "",
+      "name": "{\"ONE_WAY_HASH\":\"2d54779163d21f957c80990d0d562f41f63c0cf5\"}",
+      "number": "{\"ONE_WAY_HASH\":\"91009d91747611eda5a382d727370fea84f52d32\"}",
+      "date": 1314717601664,
+      "type": 1
+    },
+    {
+      "duration": 155,
+      "numbertype": "{\"ONE_WAY_HASH\":\"da4b9237bacccdf19c0760cab7aec4a8359010b0\"}",
+      "_id": 1741,
+      "numberlabel": "",
+      "name": "{\"ONE_WAY_HASH\":\"2d54779163d21f957c80990d0d562f41f63c0cf5\"}",
+      "number": "{\"ONE_WAY_HASH\":\"91009d91747611eda5a382d727370fea84f52d32\"}",
+      "date": 1314716019980,
+      "type": 1
+    },
+    {
+      "duration": 249,
+      "numbertype": "{\"ONE_WAY_HASH\":\"b6589fc6ab0dc82cf12099d1c2d40ab994e8410c\"}",
+      "_id": 1740,
+      "numberlabel": "",
+      "name": "",
+      "number": "{\"ONE_WAY_HASH\":\"b852acac1928ed61c4e0744b9a3b67ca1baa6c0a\"}",
+      "date": 1314715573010,
+      "type": 2
+    }
+  ]
+}
+}}}
+
+== SMS ==
+Messages sent and received by this device using SMS.  Sensitive data is hashed for user privacy.
+
+	* *Name:* `edu.mit.media.funf.probe.builtin.SMSProbe`
+	* *Required Permissions:* `android.permission.READ_SMS`
+	* *Required Features:* none
+	* *Parameters:* 
+		* PERIOD (default 3600s)
+		* START
+		* END
+	* *Example Data:*
+{{{
+{
+  "TIMESTAMP": 1316012728,
+  "MESSAGES": [
+    {
+      "body": "{\"ONE_WAY_HASH\":\"fdafac7beb27ed0894bd95b6097ebd7748264b06\"}",
+      "person": "",
+      "protocol": 0,
+      "address": "{\"ONE_WAY_HASH\":\"ae8c29c470ada4a70511cead2f5ba03eac7d5129\"}",
+      "status": -1,
+      "subject": "",
+      "read": true,
+      "locked": false,
+      "type": 2,
+      "date": 1316012728602,
+      "thread_id": 102,
+      "reply_path_present": false
+    },
+    {
+      "body": "{\"ONE_WAY_HASH\":\"6043aca4dd1122b3c9109522e0ec4f8e2710299b\"}",
+      "person": "{\"ONE_WAY_HASH\":\"b93caee71a9d214d0bbbc5622ea29507e3b8a7a\"}",
+      "protocol": 0,
+      "address": "{\"ONE_WAY_HASH\":\"ae8c29c470ada4a70511cead2f5ba03eac7d5129\"}",
+      "status": -1,
+      "service_center": "+12404492157",
+      "subject": "",
+      "read": true,
+      "locked": false,
+      "type": 1,
+      "date": 1316011523937,
+      "thread_id": 102,
+      "reply_path_present": false
+    },
+    {
+      "body": "{\"ONE_WAY_HASH\":\"4a26672f95fedbcddbb06a09883d2a38924a5d3b\"}",
+      "person": "{\"ONE_WAY_HASH\":\"8d25b4c973c5dafa021036664b080a79e0bb69a0\"}",
+      "protocol": 0,
+      "address": "{\"ONE_WAY_HASH\":\"3c1402eab5e74768e154d7d54cf907d19b79d7b4\"}",
+      "status": -1,
+      "service_center": "+12404492157",
+      "subject": "",
+      "read": true,
+      "locked": false,
+      "type": 1,
+      "date": 1315924277556,
+      "thread_id": 1,
+      "reply_path_present": false
+    }
+  ]
+}
+}}}
+
+
 
 = Motion =
 Capture a devices motion to understand how a user is moving.
@@ -380,54 +881,7 @@ Records how active the person is.  Uses the AccelerometerProbe data to calculate
 
 
 = Environment =
-Discover details of the location and surroundings of the phone.
-
-== Location ==
-Records the most accurate location available for the device, given device limitations and respecting battery life.
-
-	* *Name:* `edu.mit.media.funf.probe.builtin.LocationProbe`
-	* *Required Permissions:* `android.permission.ACCESS_FINE_LOCATION`, `android.permission.ACCESS_COARSE_LOCATION`
-	* *Required Features:* none
-	* *Parameters:* 
-		* PERIOD (default 1800s)
-		* DURATION - the max time the probe will scan before sending the best value so far (default 120s)
-		* START
-		* END
-	* *Example Data:*
-{{{
-{
-  "TIMESTAMP": 1316035121,
-  "LOCATION": {
-    "mResults": [
-      0.0,
-      0.0
-    ],
-    "mProvider": "network",
-    "mExtras": {
-      "networkLocationType": "wifi",
-      "networkLocationSource": "cached"
-    },
-    "mDistance": 0.0,
-    "mTime": 1316035121482,
-    "mAltitude": 0.0,
-    "mLongitude": -71.08764001,
-    "mLon2": 0.0,
-    "mLon1": 0.0,
-    "mLatitude": 42.36126327000001,
-    "mLat1": 0.0,
-    "mLat2": 0.0,
-    "mInitialBearing": 0.0,
-    "mHasSpeed": false,
-    "mHasBearing": false,
-    "mHasAltitude": false,
-    "mHasAccuracy": true,
-    "mAccuracy": 52.0,
-    "mSpeed": 0.0,
-    "mBearing": 0.0
-  }
-}
-}}}
-
+Discover details of the ambient surroundings of the phone.
 
 == Light Sensor ==
 Detects the ambient light level in SI lux units.
@@ -715,462 +1169,7 @@ Records telephony hardware, software, and account information.
 
 
 
-= Wireless Networks =
-Record information about the wireless signal environment.
-
-== Bluetooth ==
-Detects Bluetooth devices within range.
-
-	* *Name:* `edu.mit.media.funf.probe.builtin.BluetoothProbe`
-	* *Required Permissions:* `android.permission.BLUETOOTH`, `android.permission.BLUETOOTH_ADMIN`
-	* *Required Features:* `android.hardware.bluetooth`
-	* *Parameters:* 
-		* PERIOD (default 300s)
-		* START
-		* END
-	* *Example Data:*
-{{{
-{
-  "TIMESTAMP": 1316011505,
-  "DEVICES": [
-    {
-      "android.bluetooth.device.extra.DEVICE": {
-        "mAddress": "00:00:00:00:00:00"
-      },
-      "android.bluetooth.device.extra.NAME": "my mouse",
-      "android.bluetooth.device.extra.RSSI": -76,
-      "android.bluetooth.device.extra.CLASS": {
-        "mClass": 3670276
-      }
-    },
-    {
-      "android.bluetooth.device.extra.DEVICE": {
-        "mAddress": "00:00:00:00:00:00"
-      },
-      "android.bluetooth.device.extra.NAME": "MacBook Pro",
-      "android.bluetooth.device.extra.RSSI": -70,
-      "android.bluetooth.device.extra.CLASS": {
-        "mClass": 3801356
-      }
-    }
-  ]
-}
-
-
-}}}
-
-== Wifi ==
-Records available wifi access points.
-
-	* *Name:* `edu.mit.media.funf.probe.builtin.WifiProbe`
-	* *Required Permissions:* `android.permission.ACCESS_WIFI_STATE`, `android.permission.CHANGE_WIFI_STATE`
-	* *Required Features:* `android.hardware.wifi`
-	* *Parameters:* 
-		* PERIOD (default 1200s)
-		* START
-		* END
-	* *Example Data:*
-{{{
-{
-  "TIMESTAMP": 1316125938,
-  "SCAN_RESULTS": [
-    {
-      "BSSID": "00:00:00:00:00:00",
-      "SSID": "WifiRouter",
-      "capabilities": "[WPA-PSK-TKIP+CCMP][WPA2-PSK-TKIP+CCMP][WPS]",
-      "frequency": 2422,
-      "level": -61
-    },
-    {
-      "BSSID": "00:00:00:00:00:00",
-      "SSID": "MyWifi",
-      "capabilities": "[WPA-PSK-TKIP][WPA2-PSK-TKIP]",
-      "frequency": 2412,
-      "level": -71
-    },
-    {
-      "BSSID": "00:00:00:00:00:00",
-      "SSID": "Home",
-      "capabilities": "[WPA-PSK-TKIP+CCMP][WPA2-PSK-TKIP+CCMP][WPS]",
-      "frequency": 2462,
-      "level": -78
-    }
-  ]
-}
-}}}
-
-== Cell ==
-Records ids for the current cell tower the device is connected to.
-
-	* *Name:* `edu.mit.media.funf.probe.builtin.CellProbe`
-	* *Required Permissions:* `android.permission.ACCESS_COARSE_LOCATION`
-	* *Required Features:* `android.hardware.telephony`
-	* *Parameters:* 
-		* PERIOD (default 1200s)
-		* START
-		* END
-	* *Example Data:*
-{{{
-{
-  "TIMESTAMP": 1316125879,
-  "psc": -1,
-  "type": 1,
-  "cid": 22682,
-  "lac": 6012
-}
-}}}
-
-
-= Communication =
-Record information about relationships and communication between people.
-
-== Contact ==
-Detailed information about the contacts available to the device.  Sensitive information is one way hashed to ensure user privacy.
-
-	* *Name:* `edu.mit.media.funf.probe.builtin.ContactProbe`
-	* *Required Permissions:* `android.permission.READ_CONTACTS`
-	* *Required Features:* none
-	* *Parameters:* 
-		* PERIOD (default 3600s)
-		* START
-		* END
-		* FULL - If true, probe will return all contacts, otherwise return contacts that have changed since the most recent scan (default false)
-	* *Example Data:*
-{{{
-{
-  "TIMESTAMP": 1316125952,
-  "CONTACT_DATA": [
-    {
-      "last_time_contacted": 1715907994,
-      "times_contacted": 7,
-      "display_name": "{\"ONE_WAY_HASH\":\"7b305371debcc36f47be8bfedf9ca10875d98643\"}",
-      "custom_ringtone": "",
-      "in_visible_group": 1,
-      "starred": 0,
-      "contact_id": 1038,
-      "CONTACT_DATA": [
-        {
-          "is_super_primary": 0,
-          "data_version": 8,
-          "mimetype": "vnd.android.cursor.item/photo",
-          "is_primary": 0,
-          "_id": 6917,
-          "raw_contact_id": 1030
-        },
-        {
-          "data_version": 0,
-          "data1": "{\"ONE_WAY_HASH\":\"7b305371debcc36f47be8bfedf9ca10875d98643\"}",
-          "data4": "",
-          "data5": "",
-          "data2": "{\"ONE_WAY_HASH\":\"10f6a317b6bcbdd49ec6cbe6174073736b156a3\"}",
-          "data3": "{\"ONE_WAY_HASH\":\"4beb46d36a8d0d77bfa696083bfeab4b6ee156d4\"}",
-          "data8": "",
-          "data9": "",
-          "data6": "",
-          "data7": "",
-          "data11": 3,
-          "data10": 1,
-          "mimetype": "vnd.android.cursor.item/name",
-          "_id": 6918,
-          "is_super_primary": 0,
-          "is_primary": 0,
-          "raw_contact_id": 1030
-        },
-        {
-          "is_super_primary": 0,
-          "data_version": 56,
-          "mimetype": "vnd.android.cursor.item/note",
-          "is_primary": 0,
-          "_id": 6919,
-          "data1": "{\"ONE_WAY_HASH\":\"10f6a317b6bcbdd49ec6cbe6174073736b156a3\"}",
-          "raw_contact_id": 1030
-        },
-        {
-          "data_version": 0,
-          "mimetype": "vnd.android.cursor.item/nickname",
-          "_id": 6920,
-          "data1": "",
-          "is_super_primary": 0,
-          "data2": 0,
-          "is_primary": 0,
-          "raw_contact_id": 1030
-        },
-        {
-          "data_version": 56,
-          "mimetype": "vnd.com.google.cursor.item/contact_misc",
-          "_id": 6921,
-          "is_super_primary": 0,
-          "is_primary": 0,
-          "data8": 4,
-          "data9": 5,
-          "raw_contact_id": 1030
-        },
-        {
-          "data_version": 1,
-          "mimetype": "vnd.android.cursor.item/email_v2",
-          "_id": 6922,
-          "data1": "{\"ONE_WAY_HASH\":\"b453ce4c59b89a19216ba90b06b157210bf1c502\"}",
-          "data4": "",
-          "is_super_primary": 0,
-          "data2": 3,
-          "is_primary": 1,
-          "raw_contact_id": 1030
-        },
-        {
-          "is_super_primary": 0,
-          "data_version": 56,
-          "mimetype": "vnd.android.cursor.item/group_membership",
-          "is_primary": 0,
-          "_id": 6925,
-          "data1": 1,
-          "raw_contact_id": 1030
-        },
-        {
-          "data_version": 1,
-          "mimetype": "vnd.android.cursor.item/phone_v2",
-          "_id": 9407,
-          "data1": "{\"ONE_WAY_HASH\":\"aae90a83b2d60c4f52fdbc21266e89b9ecafd4e6\"}",
-          "data4": -28678,
-          "is_super_primary": 0,
-          "data2": 1,
-          "is_primary": 0,
-          "raw_contact_id": 1030
-        },
-        {
-          "data_version": 2,
-          "mimetype": "vnd.android.cursor.item/website",
-          "_id": 9952,
-          "data1": "{\"ONE_WAY_HASH\":\"bbe90ec3f2d60c4f52fdbc2d5f6e89b9ecafd4e6\"}",
-          "is_super_primary": 0,
-          "data2": 3,
-          "is_primary": 0,
-          "raw_contact_id": 1030
-        }
-      ],
-      "photo_id": 6917,
-      "lookup": "684i3b5ad05d0b7a5fd4",
-      "send_to_voicemail": 0
-    },
-    {
-      "last_time_contacted": 0,
-      "times_contacted": 0,
-      "display_name": "{\"ONE_WAY_HASH\":\"c258fa2a27a6bbc03351f63c0bb3b0d237cc9ea5\"}",
-      "custom_ringtone": "",
-      "in_visible_group": 0,
-      "starred": 0,
-      "contact_id": 1670,
-      "CONTACT_DATA": [
-        {
-          "is_super_primary": 0,
-          "data_version": 1,
-          "mimetype": "vnd.android.cursor.item/photo",
-          "is_primary": 0,
-          "_id": 10546,
-          "raw_contact_id": 1646
-        },
-        {
-          "data_version": 0,
-          "data1": "{\"ONE_WAY_HASH\":\"c258fa2a27a6bbc03351f63c0bb3b0d237cc9ea5\"}",
-          "data4": "",
-          "data5": "",
-          "data2": "{\"ONE_WAY_HASH\":\"60b543bfaaf4e1677077510d003f94bafdf0c999\"}",
-          "data3": "{\"ONE_WAY_HASH\":\"388e376d033973dbb8fdc0f9ee05cc8e7ed010cd\"}",
-          "data8": "",
-          "data9": "",
-          "data6": "",
-          "data7": "",
-          "data11": 3,
-          "data10": 1,
-          "mimetype": "vnd.android.cursor.item/name",
-          "_id": 10547,
-          "is_super_primary": 0,
-          "is_primary": 0,
-          "raw_contact_id": 1646
-        },
-        {
-          "is_super_primary": 0,
-          "data_version": 0,
-          "mimetype": "vnd.android.cursor.item/note",
-          "is_primary": 0,
-          "_id": 10548,
-          "data1": "{\"ONE_WAY_HASH\":\"\"}",
-          "raw_contact_id": 1646
-        },
-        {
-          "data_version": 0,
-          "mimetype": "vnd.android.cursor.item/nickname",
-          "_id": 10549,
-          "data1": "",
-          "is_super_primary": 0,
-          "data2": 0,
-          "is_primary": 0,
-          "raw_contact_id": 1646
-        },
-        {
-          "data_version": 0,
-          "mimetype": "vnd.com.google.cursor.item/contact_misc",
-          "_id": 10550,
-          "is_super_primary": 0,
-          "is_primary": 0,
-          "data8": 4,
-          "data9": 5,
-          "raw_contact_id": 1646
-        },
-        {
-          "data_version": 1,
-          "mimetype": "vnd.android.cursor.item/email_v2",
-          "_id": 10551,
-          "data1": "{\"ONE_WAY_HASH\":\"7f16fca20788f7fa944bfd8547455cd7aac894d2\"}",
-          "data4": "",
-          "is_super_primary": 0,
-          "data2": 3,
-          "is_primary": 1,
-          "raw_contact_id": 1646
-        }
-      ],
-      "photo_id": 10546,
-      "lookup": "684ic305f0709a5cc9f",
-      "send_to_voicemail": 0
-    }
-  ]
-}
-}}}
-
-== Call Log ==
-Records the calls that are made by the device.  Sensitive information is normalized and hashed consistently and can be compared to contacts on this device, or with other devices.
-
-	* *Name:* `edu.mit.media.funf.probe.builtin.CallLogProbe`
-	* *Required Permissions:* `android.permission.READ_CONTACTS`
-	* *Required Features:* none
-	* *Parameters:* 
-		* PERIOD (default 3600s)
-		* START
-		* END
-	* *Example Data:*
-{{{
-{
-  "TIMESTAMP": 1314737856,
-  "CALLS": [
-    {
-      "duration": 35,
-      "numbertype": "{\"ONE_WAY_HASH\":\"da4b9237bacccdf19c0760cab7aec4a8359010b0\"}",
-      "_id": 1744,
-      "numberlabel": "",
-      "name": "{\"ONE_WAY_HASH\":\"9e2a6962a1f0b97df0897656c74e3b5cb65b8692\"}",
-      "number": "{\"ONE_WAY_HASH\":\"3e432ffc629a38f8d11ee9550f76884abe66ba4b\"}",
-      "date": 1314737856980,
-      "type": 2
-    },
-    {
-      "duration": 160,
-      "numbertype": "{\"ONE_WAY_HASH\":\"da4b9237bacccdf19c0760cab7aec4a8359010b0\"}",
-      "_id": 1743,
-      "numberlabel": "",
-      "name": "{\"ONE_WAY_HASH\":\"2d54779163d21f957c80990d0d562f41f63c0cf5\"}",
-      "number": "{\"ONE_WAY_HASH\":\"91009d91747611eda5a382d727370fea84f52d32\"}",
-      "date": 1314726289567,
-      "type": 1
-    },
-    {
-      "duration": 128,
-      "numbertype": "{\"ONE_WAY_HASH\":\"da4b9237bacccdf19c0760cab7aec4a8359010b0\"}",
-      "_id": 1742,
-      "numberlabel": "",
-      "name": "{\"ONE_WAY_HASH\":\"2d54779163d21f957c80990d0d562f41f63c0cf5\"}",
-      "number": "{\"ONE_WAY_HASH\":\"91009d91747611eda5a382d727370fea84f52d32\"}",
-      "date": 1314717601664,
-      "type": 1
-    },
-    {
-      "duration": 155,
-      "numbertype": "{\"ONE_WAY_HASH\":\"da4b9237bacccdf19c0760cab7aec4a8359010b0\"}",
-      "_id": 1741,
-      "numberlabel": "",
-      "name": "{\"ONE_WAY_HASH\":\"2d54779163d21f957c80990d0d562f41f63c0cf5\"}",
-      "number": "{\"ONE_WAY_HASH\":\"91009d91747611eda5a382d727370fea84f52d32\"}",
-      "date": 1314716019980,
-      "type": 1
-    },
-    {
-      "duration": 249,
-      "numbertype": "{\"ONE_WAY_HASH\":\"b6589fc6ab0dc82cf12099d1c2d40ab994e8410c\"}",
-      "_id": 1740,
-      "numberlabel": "",
-      "name": "",
-      "number": "{\"ONE_WAY_HASH\":\"b852acac1928ed61c4e0744b9a3b67ca1baa6c0a\"}",
-      "date": 1314715573010,
-      "type": 2
-    }
-  ]
-}
-}}}
-
-== SMS ==
-Messages sent and received by this device using SMS.  Sensitive data is hashed for user privacy.
-
-	* *Name:* `edu.mit.media.funf.probe.builtin.SMSProbe`
-	* *Required Permissions:* `android.permission.READ_SMS`
-	* *Required Features:* none
-	* *Parameters:* 
-		* PERIOD (default 3600s)
-		* START
-		* END
-	* *Example Data:*
-{{{
-{
-  "TIMESTAMP": 1316012728,
-  "MESSAGES": [
-    {
-      "body": "{\"ONE_WAY_HASH\":\"fdafac7beb27ed0894bd95b6097ebd7748264b06\"}",
-      "person": "",
-      "protocol": 0,
-      "address": "{\"ONE_WAY_HASH\":\"ae8c29c470ada4a70511cead2f5ba03eac7d5129\"}",
-      "status": -1,
-      "subject": "",
-      "read": true,
-      "locked": false,
-      "type": 2,
-      "date": 1316012728602,
-      "thread_id": 102,
-      "reply_path_present": false
-    },
-    {
-      "body": "{\"ONE_WAY_HASH\":\"6043aca4dd1122b3c9109522e0ec4f8e2710299b\"}",
-      "person": "{\"ONE_WAY_HASH\":\"b93caee71a9d214d0bbbc5622ea29507e3b8a7a\"}",
-      "protocol": 0,
-      "address": "{\"ONE_WAY_HASH\":\"ae8c29c470ada4a70511cead2f5ba03eac7d5129\"}",
-      "status": -1,
-      "service_center": "+12404492157",
-      "subject": "",
-      "read": true,
-      "locked": false,
-      "type": 1,
-      "date": 1316011523937,
-      "thread_id": 102,
-      "reply_path_present": false
-    },
-    {
-      "body": "{\"ONE_WAY_HASH\":\"4a26672f95fedbcddbb06a09883d2a38924a5d3b\"}",
-      "person": "{\"ONE_WAY_HASH\":\"8d25b4c973c5dafa021036664b080a79e0bb69a0\"}",
-      "protocol": 0,
-      "address": "{\"ONE_WAY_HASH\":\"3c1402eab5e74768e154d7d54cf907d19b79d7b4\"}",
-      "status": -1,
-      "service_center": "+12404492157",
-      "subject": "",
-      "read": true,
-      "locked": false,
-      "type": 1,
-      "date": 1315924277556,
-      "thread_id": 1,
-      "reply_path_present": false
-    }
-  ]
-}
-}}}
-
-
-
-= Behavior =
+= Device Behavior =
 Information about user behavior on their device.
 
 == Running Applications ==
