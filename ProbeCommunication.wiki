@@ -62,7 +62,7 @@ The current state of the Probe.  These are sent to the callbacks every time the 
 Data intents have extras that are custom to each probe.  
 For details on what extras are available for each probe, see [BuiltinProbes].
 
-NOTE: Broadcast results of probe.  May emit more data broadcasts than requested.
+NOTE: Probe may emit more data broadcasts than requested.
 
 
 ==Security==
