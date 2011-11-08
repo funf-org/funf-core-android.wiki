@@ -62,7 +62,7 @@ The current state of the Probe.  These are sent to the callbacks every time the 
 Data intents have extras that are custom to each probe.  
 For details on what extras are available for each probe, see [BuiltinProbes].
 
-NOTE: Broadcast results of probe.  May emit more data broadcasts than requested.
+NOTE: Probe may emit more data broadcasts than requested.
 
 
 ==Security==
@@ -71,5 +71,5 @@ _The security model used in probe communication has not been extensively reviewe
 Every probe has a list of Android permissions that a package must have in order to request data from that probe.  
 Before Funf will send data to a package it first verifies that the package has the necessary permissions to 
 receive that type of information.  All data is sent using the callback `PendingIntent`.  `PendingIntents` are 
-registered with the operating system, and so we can look up which package created it using 
+registered with the operating system, and so Funf can look up which package created it using 
 [http://developer.android.com/reference/android/app/PendingIntent.html#getTargetPackage() PendingIntent.getTargetPackage()].
