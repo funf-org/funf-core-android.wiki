@@ -53,7 +53,3 @@ Many Funf features can be controlled using a JSON configuration file.  This pack
 	* *`getUploadServiceClass()`* - returns the class of the upload service that is used. (Default: `HttpUploadService`)
 	* *`getProbeDataListener()`* - returns the `BroadcastReceiver` class that will listen for Funf broadcasts and send write intents to the `DatabaseService`.  (Default: `NameValueProbeDataListener`)
 
-
-==Client==
-Communicating with probes via broadcasts can be tedious.  To make this easier the client package has the `ProbeCommunicator`
-which has convenience methods for requesting status and data from probes.

@@ -35,7 +35,7 @@ The probe merges your data requests with all others to decide an appropriate sch
 == Responses ==
 All responses have the following extras specified.
 	* PROBE - (`string`) The fully qualified class name of the probe.
-	* TIMESTAMP - (`long`) The time at which the data was collected, in the form of a unix timestamp of seconds since the epoch.
+	* TIMESTAMP - (`long` `timestamp`) The time at which the data was collected, in the form of a unix timestamp of seconds since the epoch.
 
 Each response is sent using one of the following actions.	
 
@@ -55,8 +55,8 @@ Programmatic access to details about the probe.  This is useful for apps that dy
 The current state of the Probe.  These are sent to the callbacks every time the probe changes state, and also when the probe receives a `ACTION_SEND_STATUS` action.
 	* ENABLED - (`boolean`) true if the probe is currently enabled 
 	* RUNNING - (`boolean`) true if the probe is currently running 
-	* NEXT_RUN - (`long`) The time of the next scheduled run for this probe.  0 if no schedule.
-	* PREVIOUS_RUN - (`long`) The time of the most recent run of this probe.  0 if never run.
+	* NEXT_RUN - (`long` `timestamp`) The time of the next scheduled run for this probe.  0 if no schedule.
+	* PREVIOUS_RUN - (`long` `timestamp`) The time of the most recent run of this probe.  0 if never run.
 	
 === Probe.DATA ===
 Data intents have extras that are custom to each probe.  
