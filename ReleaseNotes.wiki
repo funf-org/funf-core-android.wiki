@@ -10,9 +10,8 @@ The main Funf library jar.
     * Higher reliability  (Fewer missed messages due to IPC mechanism overload)
 	* Lower startup time (`BroadcastsReceivers` no longer have to be dynamically registered) 
     * Better security (Rely on Android to find out requesting package, instead of complicated nonce exchange)
-    * See ProbeCommunication for more details.
   * Probes now conduct all actions on a separate thread, and shut down on their own if they have no data requests pending.
-  * Separated probe status messages, into details (constant probe information) and status (transient state information).  More details in See ProbeCommunication.
+  * Separated probe status messages, into details (constant probe information) and status (transient state information).  More details in ProbeCommunication.
 
 === Funf v0.2.1 ===
   * Fixed AccelerometerSensorProbe duplicate data problem
