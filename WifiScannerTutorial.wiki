@@ -55,17 +55,17 @@ Click OK
 
 == Source code overview ==
 
-The MainPipeline class is a custom implementation of ConfiguredPipeline.  
+The `MainPipeline` class is a custom implementation of `ConfiguredPipeline`.  
 It is the service that is responsible for reading configuration files and making sure that probes have the appropriate data requests.
 When probes emit data, the pipeline will take those data requests, serialize them to json, and send them to the Database service to be encrypted and stored.
-ConfiguredPipeline classes have hooks to control what happens when data is requested, and what happens when data is received.
+`ConfiguredPipeline` classes have hooks to control what happens when data is requested, and what happens when data is received.
 
-The LauncherReceiver has the simple job of keeping the MainPipeline service on.  It listens for common system events and simply uses them to start the MainPipeline service.  JsonUtils uses Gson to serialize Funf data in intents into Json strings.
+The `LauncherReceiver` has the simple job of keeping the `MainPipeline` service on.  It listens for common system events and simply uses them to start the `MainPipeline` service.  `JsonUtils` uses Gson to serialize Funf data in intents into Json strings.
 
 
 == Configuring Collection ==
 
-The MainPipeline bootstraps its configuration using the file assets/default_config.json.  
+The `MainPipeline` bootstraps its configuration using the file assets/default_config.json.  
 This file is only read once the first time the application is installed.
 We will set this up to collect Wifi and Location data.
 
@@ -128,12 +128,12 @@ While the new application does not have an interface, it now has all of the comp
 Install the application using either "ant install", or in Eclipse by going to "Run -> Run As -> Android Application". 
 
 Since there is no activity currently, you can verify the application is running by opening "Settings -> Appplications -> Running Services" on your Android device.  In this list should be the "Wifi Scanner" application.  If it is not there, try turning off the screen and and turning it back on as this should start the pipeline service.  
-Tap the Wifi Scanner item to see the services it is running, which include the MainPipeline, the WifiProbe, and the LocationProbe.  These services will be active as long as there are data requests for them.
+Tap the Wifi Scanner item to see the services it is running, which include the `MainPipeline`, the `WifiProbe`, and the `LocationProbe`.  These services will be active as long as there are data requests for them.
 
 == Basic interface ==
 To make this application a bit more user friendly we would like to give a few options to control the data collection.  We are going to give the user the ability to enable and disable collection, as well as to scan immediately if they know they want wifi data from this spot.
 
-Create a new Activity called MainActivity.java.  Set it up to be launchable from the app list by adding the following to the AndroidManifest.xml.
+Create a new Activity called `MainActivity.java`.  Set it up to be launchable from the app list by adding the following to the `AndroidManifest.xml`.
 {{{
 <activity android:name=".MainActivity">
     <intent-filter>
@@ -173,8 +173,8 @@ Next, let's create a layout called "res/layout/main.xml" so we can easily contro
 </LinearLayout>
 }}}
 
-Now we'll override the onCreate method of the MainActivity to respond to events from our new buttons.  
-When buttons are clicked the activity will send intents to our MainPipeline to tell it to Enable, Disable, or Archive the existing data to the SD Card.
+Now we'll override the onCreate method of the `MainActivity` to respond to events from our new buttons.  
+When buttons are clicked the activity will send intents to our `MainPipeline` to tell it to Enable, Disable, or Archive the existing data to the SD Card.
 {{{
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
