@@ -1,4 +1,5 @@
   * [GettingStarted Getting Started]
+  * [WifiScannerTutorial Tutorial]
   * [Overview Documentation]
     * [BuiltinProbes Built-in Probes]
     * [DevelopingNewProbes Developing New Probes]
