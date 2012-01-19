@@ -6,3 +6,4 @@ Funf is designed to be used by people with any level of technical expertise.  If
 
 There are a few samples to help with developing Funf Android apps.  A good starting place is the [http://code.google.com/p/funf-open-sensing-framework/source/browse/?repo=samples#git%2Ftemplate Template application].  The Template app has no interface.  It does however setup a configuration controlled background data collector.
 
+For a step-by-step tutorial of how to build Funf apps, check out the [WifiScannerTutorial].
