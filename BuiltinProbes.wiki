@@ -623,7 +623,7 @@ acceleration = gravity + linear-acceleration
 
 [http://developer.android.com/reference/android/hardware/SensorEvent.html Android Reference]
 
-	* *Name:* `edu.mit.media.funf.probe.builtin.GravitySensorProbe`
+	* *Name:* `edu.mit.media.funf.probe.builtin.LinearAccelerationProbe`
 	* *Required Permissions:* none
 	* *Required Features:* `android.hardware.sensor.accelerometer`, `android.hardware.sensor.gyroscope`
 	* *Parameters:* 
