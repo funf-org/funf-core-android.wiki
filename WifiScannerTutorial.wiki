@@ -318,7 +318,7 @@ A typical usage would be
 > python dbmerge.py *.db
 }}}
 
-This will produce a SWlite database file with data from all of the individual files.  
+This will produce a SQlite database file with data from all of the individual files.  
 Check out ProcessingData for details about the table structure.  
 From here you can either use the [http://www.sqlite.org/download.html SQLite command line program], [http://sqlitebrowser.sourceforge.net/ SQLite Database Browser], or write a custom script.
   
@@ -330,6 +330,4 @@ Coming soon
   * Creating a custom probe (Free Wifi Probe)
   * Remotely configuring
   * Automatically Uploading data, Force Upload Button
-
-
 
