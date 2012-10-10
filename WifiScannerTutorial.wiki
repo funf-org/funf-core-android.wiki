@@ -120,6 +120,9 @@ We want to limit the permissions that are available to this application, so that
     <!-- Wifi probe -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/> 
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/> 
+
+    <!-- Storage -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/> 
 }}}
 
 == Running the Application ==
@@ -330,4 +333,3 @@ Coming soon
   * Creating a custom probe (Free Wifi Probe)
   * Remotely configuring
   * Automatically Uploading data, Force Upload Button
-
