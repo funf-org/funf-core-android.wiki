@@ -1,7 +1,6 @@
   * [GettingStarted Getting Started]
   * [WifiScannerTutorial Tutorial]
   * [Overview Documentation]
-    * [BuiltinProbes Built-in Probes]
     * [DevelopingNewProbes Developing New Probes]
     * [Configuration]
     * [StoringData Storing Data]
@@ -13,3 +12,4 @@
     * [Scripts]
     * [Samples]
   * [ReleaseNotes Release Notes]
+  * [v0.3 Documentation]

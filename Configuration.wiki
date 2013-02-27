@@ -1,44 +1,75 @@
 #summary How to configure Funf using Json files
 
 =Configuration=
-Whether you build your own Android App or use the Funf demonstration app, you can take advantage of the built in configuration services.  
+Whether you build your own Android App or use the Funf demonstration app, you can take advantage of the built in configuration services.  The root item for configuration is the Pipeline.
+
+=Pipeline=
+
+TODO: Add the fact that any component can be remotely configured using the @Configurable annotation.
+
 
 Funf configuration is in the Json format and represents a logical data stream you are trying to capture.  It can be used to specify what probes should run and what parameters they should run with.  It also specifies how often to archive data to the SD card and where and when to upload the data to servers.  For full details of how to write configuration files, see the specification below.  Unless specified otherwise, all periods are in seconds.  All fields are optional and have defaults if they are not specified.
 
-==Example==
-{{{
-{	"name": "example",
-	"version":1,
-	"configUpdateUrl":"http:\/\/www.samplewebsite.com\/funfconfig",
-	"configUpdatePeriod":10800,
-	"dataArchivePeriod":3600,
-	"dataUploadUrl":"http:\/\/www.samplewebsite.com\/uploadurl",
-	"dataUploadPeriod":43200,
-	"dataRequests":{
-		"edu.mit.media.funf.probe.builtin.LocationProbe": [
-            { "PERIOD": 900, "DURATION": 30 },
-            { "PERIOD": 3600, "DURATION": 120 }
-        ],
-        "edu.mit.media.funf.probe.builtin.HardwareInfoProbe": [
-            { "PERIOD": 604800 }
-        ],
-        "edu.mit.media.funf.probe.builtin.BatteryProbe": [
-            {}
-        ]
-	}
-}
-}}}
 
-==Specification==
+==BasicPipeline==
+
+The built in pipeline is called the BasicPipeline.  
+
 	* *name* - (string) Name for this configuration.  Used to identify the data stream you are capturing.
 	* *version* - (integer) Arbitrary number representing the version of your application.  Can be used to determine the latest version of the app
-	* *configUpdateUrl* - (string URL) 
-	* *configUpdatePeriod* - (integer seconds) 
-	* *dataArchivePeriod* - (integer seconds)
-	* *dataUploadUrl* - (string URL)
-	* *dataUploadPeriod* - (integer seconds)
-	* *dataRequests* - (object) The collection of probe data requests. 
-		* *names* - (string) Fully qualified probe class names
-		* *values* - (array) A list of data requests.  
-			* *request* - (object) Key value pairs that represent parameters that will be sent to the probe.  You should specify the data you want to collect.  Common parameters include PERIOD, DURATION, START, and END.  If you want to use all defaults, specify `[{}]`.  Do not leave the array empty, or nothing will be recorded.
-	
+	* *archive* - (FileArchive) Describes the archive method for database files
+	* *upload* - (RemoteFileArchive) The method for uploading the database files from the archive to a remote location
+	* *update* - (ConfigUpdater) The strategy for updating this configuration and updating the pipeline
+	* *data* - (list) Probe configurations to use for collecting data
+		* *string* - The fully qualified class name of the probe, which will use the default configuration
+		* *object* - A probe configuration
+	* *schedules* - (list) You can use this parameter to specify scheduled actions directly.
+
+===Scheduling===
+The archive, upload, and update objects, along with all of the data objects can optionally be given a custom schedule. By adding the "@schedule" field to their objects.  For example:
+{{{
+	"archive": {
+		"@schedule": {"interval": 3600}
+	},
+	"data": [
+		{"@type": "edu.mit.media.funf.probe.builtin.AccelerometerSensorProbe",
+		 "@schedule": {"interval": 300, "duration": 10}
+		}
+	]
+}}}
+
+Actions can also be schedule directly using the schedules field.
+
+
+
+===Example===
+
+{{{
+	{
+		"name": "example",
+		"version":1,
+		"archive": {
+			"@schedule": {"interval": 500}
+		},
+		"upload": {
+			"url": "http:\/\/www.samplewebsite.com\/uploadurl",
+			"@schedule": {"interval": 86400}
+		},
+		"update": {
+			"url": "http:\/\/www.samplewebsite.com\/funfconfig",
+			"@schedule": {"interval": 86400}
+		},
+		"data": [
+			"edu.mit.media.funf.probe.builtin.BatteryProbe",
+			{"@type": "edu.mit.media.funf.probe.builtin.AccelerometerSensorProbe",
+		 	 "@schedule": {"interval": 300, "duration": 10},
+		 	 "sensorDelay": "NORMAL"
+			},
+			{"@type": "edu.mit.media.funf.probe.builtin.SimpleLocationProbe",
+		 	 "@schedule": {"interval": 600},
+		 	 "goodEnoughAccuracy": 80,
+		 	 "maxWaitTime": 60
+			}
+		]
+	}
+}}}

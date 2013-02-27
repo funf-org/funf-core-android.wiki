@@ -4,6 +4,29 @@ The Funf system was designed to be extended to fit your needs.  If one of the bu
 needs, a custom probe can be developed to gather any data available to the device.  
 If you think your custom probe can be generalized, consider submitting it back to the project to become a built-in probe.
 
+==The Probe Interfaces==
+
+===Probe===
+====registerListener(DataListener... listener)====
+====destroy()====
+====addStateListener(StateListener... listener)====
+====removeStateListener(StateListener... listener)====
+
+===ContinuousProbe===
+====unregisterListener(DataListener... listener)====
+
+===PassiveProbe===
+====registerPassiveListener(DataListener... listener)====
+====unregisterPassiveListener(DataListener... listener)====
+
+===ContinuableProbe===
+====getCheckpoint()====
+====setCheckpoint(JsonElement checkpoint)====
+
+
+==Extending Probe.Base==
+To make implementing the Probe interface convenient, there are is already an abstract parent class that will implement the necessary threading and state machine to ensure your probe responds correctly.  By extending the Probe.Base class you only need to deal with changes in the lifecycle of the probe, in the same way you do for Activities and Services in Android.  
+
 ==Probe Lifecycle==
 https://docs.google.com/drawings/pub?id=1bWPK6pInlUztmzTsoGo0MjoZs2xybmHsoI8cs7mLGno&w=960&h=720&t=.png
 A Probe is an Android service that has been programmed with a custom lifecycle.  
@@ -13,8 +36,8 @@ Many probes are long running
 The following methods can be used to hook into the various lifecycle changes.
 ===onEnable()===
 Setup method when probe is first enabled.  Can be used to start any passive listeners.
-===onRun(Bundle params)===
-Start actively running the probe.  Send data broadcast when done (or when appropriate) and stop.  May be called multiple times to update params.
+===onRun()===
+Start actively running the probe.  Send data when done (or when appropriate) and stop.  May be called multiple times to update params.
 ===onStop()===
 Stop actively running the probe.  Passive listeners will continue, 
 ===onDisable()===
@@ -29,14 +52,31 @@ In this model onEnable and onRun will be called the first time onStartCommand is
 
 
 ==Helper Methods==
-===sendProbeData(long timestamp, Bundle data)===
+
+===sendData(JsonObject data)===
 This method takes care of the details of sending a valid DATA broadcast.  Simply create the data bundle, and call this method.
+If you do not include a TIMESTAMP field in your object one will be created and added automatically with the now time.
 
-===isRunning()===
-Returns true if the probe is currently running, false otherwise.
+===getGson()===
+Factory for creating probes, and parsing and serializing Json.  Use getGsonBuilder() to add your own TypeAdapters and TypeAdapterFactories.
+
+===getContext()===
+
+
+===getHandler()===
+
+===sensitiveData(String data)===
+Alternatively you can use the other function, sensitiveData(String data, DataNormalizer<String normalizer), to ensure the data is normalized before being hashed.
 
 
 
+
+==Annotations==
+===@DisplayName===
+===@Description===
+===@RequiredPermissions===
+===@RequiredFeatures===
+===@RequiredProbes===
 
 == Composing Probes ==
 Custom probes can minimize their resource usage by gathering their data from existing probes as much as possible.  
