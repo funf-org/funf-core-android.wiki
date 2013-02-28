@@ -8,7 +8,6 @@
     * [ProcessingData Processing Data]
   * [ArchitectureOverview Architecture]
     * [FunfArchitecture Funf]
-      * [ProbeCommunication Probe Communication]
     * [Scripts]
     * [Samples]
   * [ReleaseNotes Release Notes]

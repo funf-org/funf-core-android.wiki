@@ -5,6 +5,12 @@ Details of the changes to the Funf Framework
 ==Funf==
 The main Funf library jar.
 
+=== Funf v0.4.0 ===
+
+=== Funf v0.3.2 ===
+
+=== Funf v0.3.1 ===
+
 === Funf v0.3.0 ===
   * Updated communication mechanism for probes to use `PendingIntents` as callbacks, instead of `Broadcasts`. 
     * Higher reliability  (Fewer missed messages due to IPC mechanism overload)
