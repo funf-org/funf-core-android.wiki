@@ -9,6 +9,5 @@
   * [ArchitectureOverview Architecture]
     * [FunfArchitecture Funf]
     * [Scripts]
-    * [Samples]
   * [ReleaseNotes Release Notes]
   * [v0.3 Documentation]
