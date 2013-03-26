@@ -1,7 +1,7 @@
 #summary Build a Wifi Scanner Funf app using the template.
 
 =Wifi Scanner Tutorial=
-One of the big goals for Funf v0.4 was to make creating new apps simple.  This is a basic tutorial of how to build your own Funf app.  (Compare with the Funf v0.3 Tutorial to see how much simpler things have gotten!)  This tutorial assumes you know the basics of creating an Android application.  If you are new to Android, start with Android’s Building Your First App tutorial. ( http://developer.android.com/training/basics/firstapp/index.html )
+One of the big goals for Funf v0.4 was to make creating new apps simple.  This is a basic tutorial of how to build your own Funf app.  (Compare with the [v3WifiScannerTutorial Funf v0.3 Tutorial] to see how much simpler things have gotten!)  This tutorial assumes you know the basics of creating an Android application.  If you are new to Android, start with Android’s Building Your First App tutorial. ( http://developer.android.com/training/basics/firstapp/index.html )
 At the end of this tutorial you will have made an android application that periodically scans for Wifi access points and their location, and also has an interface for scanning on demand, and viewing the results.
 
 First things first, create a brand new Android app.  You can do this using either Eclipse or the command line tools provided with the Android SDK.  (http://developer.android.com/training/basics/firstapp/creating-project.html )  Funf only supports API 8 and above, so add the following line to the android manifest:
