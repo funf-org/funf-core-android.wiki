@@ -1,0 +1,13 @@
+com.google.gson.internal.bind
+edu.mit.media.funf
+edu.mit.media.funf.config
+edu.mit.media.funf.data
+edu.mit.media.funf.json
+edu.mit.media.funf.math
+edu.mit.media.funf.pipeline
+edu.mit.media.funf.probe
+edu.mit.media.funf.probe.builtin
+edu.mit.media.funf.security
+edu.mit.media.funf.storage
+edu.mit.media.funf.time
+edu.mit.media.funf.util
