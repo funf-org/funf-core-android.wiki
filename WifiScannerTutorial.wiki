@@ -7,6 +7,10 @@ At the end of this tutorial you will have made an android application that perio
 First things first, create a brand new Android app.  You can do this using either Eclipse or the command line tools provided with the Android SDK.  (http://developer.android.com/training/basics/firstapp/creating-project.html )  Funf only supports API 8 and above, so add the following line to the android manifest:
 <uses-sdk android:minSdkVersion="8" android:targetSdkVersion="17" />
 
+== Required Libraries ==
+
+First of all, you need to have the Funf library .jar file in your project's "libs" folder. In addition, you'll need to download a modified version of the GSON library and place it in the "libs" folder as well. Both can be found [https://code.google.com/p/funf-open-sensing-framework/downloads/list here].
+
 == Permissions ==
 
 There are some permissions that are required by Funf, and others that are optional.  The required permissions should be added to the AndroidManifest.xml.
