@@ -12,7 +12,7 @@
   * [ReleaseNotes Release Notes]
     * [v4ReleaseOverview Funf v0.4 Release Overview].
  
-  * [v0.3 v0.3 Documentation]
+  * v0.3 Documentation
     * [v3GettingStarted Getting Started]
     * [v3WifiScannerTutorial Tutorial]
     * [v3Overview Documentation]
