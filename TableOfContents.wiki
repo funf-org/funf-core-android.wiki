@@ -15,7 +15,7 @@
 
 
 
-  * v0.3 Documentation (older Funf version)
+  * v0.3 Documentation (old Funf version)
     * [v3GettingStarted Getting Started]
     * [v3WifiScannerTutorial Tutorial]
     * [v3Overview Documentation]
