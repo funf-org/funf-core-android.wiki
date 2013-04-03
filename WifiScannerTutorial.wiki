@@ -13,7 +13,7 @@ First of all, you need to have the Funf library .jar file in your project's "lib
 
 == Permissions ==
 
-There are some permissions that are required by Funf, and others that are optional.  The required permissions should be added to the AndroidManifest.xml.
+There are some permissions that are required by Funf, and others that are optional.  The required permissions should be added to the `AndroidManifest.xml`.
 
 {{{
     <!-- Launching -->
@@ -185,6 +185,7 @@ protected void onCreate(Bundle savedInstanceState) {
 
 Finally, let’s do some general setup and get a reference to the FunfManager when the service binds.  From the FunfManager we can get access to the same probe objects that all pipelines will use, as well as the pipelines themselves.
 
+{{{
 public static final String PIPELINE_NAME = "default";
 private FunfManager funfManager;
 private BasicPipeline pipeline;
@@ -232,6 +233,7 @@ private ServiceConnection funfManagerConn = new ServiceConnection() {
         funfManager = null;
     }
 };
+}}}
 
 Now install the new application and check out the new interface. If you run into any issues with these steps, trying looking over the [http://developer.android.com/guide/topics/fundamentals/activities.html Android Activity Tutorial].
 
