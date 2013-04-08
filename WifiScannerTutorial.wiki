@@ -42,9 +42,9 @@ Since we will be using the WifiProbe and the LocationProbe we also have to add t
 
 For any given built-in probe, you can determine which permissions are required by looking for the @RequiredPermissions annotation on the class.  If you forget to add the required permissions than your app will crash with a system error message in the log, so remember to ensure you have all of the necessary permissions for your use case
 
-== The `FunfManager` Service ==
+== The FunfManager Service ==
 
-The `FunfManager` service is responsible for managing and running all pipelines, probes, and schedules.  To allow the service to run you must declare it in the AndroidManifest.xml within the <application> tag. To ensure it continues to run, even after reboots and crashes, we also add the Launcher broadcast receiver which has the single job of keeping the FunfManager running.
+The FunfManager service is responsible for managing and running all pipelines, probes, and schedules.  To allow the service to run you must declare it in the AndroidManifest.xml within the `<application>` tag. To ensure it continues to run, even after reboots and crashes, we also add the Launcher broadcast receiver which has the single job of keeping the FunfManager running.
 
 {{{
 <service android:name="edu.mit.media.funf.FunfManager">
@@ -61,7 +61,7 @@ The `FunfManager` service is responsible for managing and running all pipelines,
 </receiver>
 }}}
 
-Every <meta-data> tag inside of FunfManager sets up a pipeline.  The name of the pipeleine is in the android:name property, and the configuration is in the android:value property.  To allow for easy readability, it is recommended you put the configuration in the res/values/strings.xml file instead of inline in the android manifest.
+Every `<meta-data>` tag inside of FunfManager sets up a pipeline.  The name of the pipeleine is in the android:name property, and the configuration is in the android:value property.  To allow for easy readability, it is recommended you put the configuration in the res/values/strings.xml file instead of inline in the android manifest.
 
 == Pipeline Configuration ==
 
@@ -325,7 +325,7 @@ public void onServiceConnected(ComponentName name, IBinder service) {
 
 == Getting Data ==
 
-Data collected by Funf is periodically archived to the SDCard as encrypted SQLite database files. They can be found at:"/sdcard/<app_package_name>/default".
+Data collected by Funf is periodically archived to the SDCard as encrypted SQLite database files. They can be found at:"/sdcard/`<app_package_name>`/default".
 Data analysis
 
 Once you have your encrypted database files, you can decrypt and merge them using the Funf scripts package. Details on how to use these scripts can be found in the [http://code.google.com/p/funf-open-sensing-framework/source/browse/README?repo=scripts README].
