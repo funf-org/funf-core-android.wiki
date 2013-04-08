@@ -5,7 +5,9 @@ One of the big goals for Funf v0.4 was to make creating new apps simple.  This i
 At the end of this tutorial you will have made an android application that periodically scans for Wifi access points and their location, and also has an interface for scanning on demand, and viewing the results.
 
 First things first, create a brand new Android app.  You can do this using either Eclipse or the command line tools provided with the Android SDK.  (http://developer.android.com/training/basics/firstapp/creating-project.html )  Funf only supports API 8 and above, so add the following line to the android manifest:
+{{{
 <uses-sdk android:minSdkVersion="8" android:targetSdkVersion="17" />
+}}}
 
 == Required Libraries ==
 
@@ -40,9 +42,9 @@ Since we will be using the WifiProbe and the LocationProbe we also have to add t
 
 For any given built-in probe, you can determine which permissions are required by looking for the @RequiredPermissions annotation on the class.  If you forget to add the required permissions than your app will crash with a system error message in the log, so remember to ensure you have all of the necessary permissions for your use case
 
-== The FunfManager Service ==
+== The `FunfManager` Service ==
 
-The FunfManager service is responsible for managing and running all pipelines, probes, and schedules.  To allow the service to run you must declare it in the AndroidManifest.xml within the <application> tag. To ensure it continues to run, even after reboots and crashes, we also add the Launcher broadcast receiver which has the single job of keeping the FunfManager running.
+The `FunfManager` service is responsible for managing and running all pipelines, probes, and schedules.  To allow the service to run you must declare it in the AndroidManifest.xml within the <application> tag. To ensure it continues to run, even after reboots and crashes, we also add the Launcher broadcast receiver which has the single job of keeping the FunfManager running.
 
 {{{
 <service android:name="edu.mit.media.funf.FunfManager">

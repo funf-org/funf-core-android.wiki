@@ -29,7 +29,7 @@ Creating a Funf applications can be done in 3 easy steps.
     </application>
     ...
 }}}
-# Optionally add a pipeline for automatic background data collection using configuration.  First declare the configuration in the meta-data for the FunfManager in the AndroidManifest.xml.
+# Optionally add a pipeline for automatic background data collection using configuration.  First declare the configuration in the meta-data for the `FunfManager` in the `AndroidManifest.xml`.
 {{{
 	<service android:name="edu.mit.media.funf.FunfManager">
 		<meta-data android:name="default" android:value="@string/default_pipeline"/>
@@ -51,7 +51,7 @@ Then specify the configuration in your res/values/strings.xml file.
 	    </string>
 	</resources>
 }}}
-Or you can bind to the FunfManager service and programatically register any pipeline.
+Or you can bind to the `FunfManager` service and programatically register any pipeline.
 {{{
 	private ServiceConnection funfMgrConn = new ServiceConnection() {    
 	    @Override
