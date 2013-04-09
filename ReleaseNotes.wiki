@@ -5,7 +5,7 @@ Details of the changes to the Funf Framework
 ==Funf==
 The main Funf library jar.
 
-=== Funf v0.4.0 ===
+=== Funf v0.4.1 ===
   For more details on the key updates see the [v4ReleaseOverview Funf v0.4 Release Overview].
 
   * Funf now runs as a single service instead of a service per probe.
