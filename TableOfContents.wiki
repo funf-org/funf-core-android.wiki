@@ -7,6 +7,7 @@
     * [ServerCommunication Server Communication]
     * [ProcessingData Processing Data]
     * [FunfAnalyzeTutorial Sample Script Tutorial]
+    * [http://wiki.funf-open-sensing-framework.googlecode.com/git/docs/index.html Javadocs]
   * [ArchitectureOverview Architecture]
     * [FunfArchitecture Funf]
     * [Scripts]
