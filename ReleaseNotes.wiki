@@ -5,6 +5,9 @@ Details of the changes to the Funf Framework
 ==Funf==
 The main Funf library jar.
 
+=== Funf v0.4.2 ===
+  * Fixed bug where non-us locales were unable to create databases 
+
 === Funf v0.4.1 ===
   For more details on the key updates see the [v4ReleaseOverview Funf v0.4 Release Overview].
 
