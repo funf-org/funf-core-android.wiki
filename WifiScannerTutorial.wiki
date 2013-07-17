@@ -188,6 +188,8 @@ protected void onCreate(Bundle savedInstanceState) {
 Finally, let’s do some general setup and get a reference to the FunfManager when the service binds.  From the FunfManager we can get access to the same probe objects that all pipelines will use, as well as the pipelines themselves.
 
 {{{
+public class MainActivity extends Activity implements DataListener {
+
 public static final String PIPELINE_NAME = "default";
 private FunfManager funfManager;
 private BasicPipeline pipeline;
