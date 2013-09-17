@@ -1,0 +1,125 @@
+#summary How to make the most of the v0.5 scheduling system
+
+=Scheduling=
+Funf v0.5 introduces a new paradigm for scheduling which provides the user with more control over the conditions under which any task may be executed.
+
+==What's New==
+Until Funf v0.4, it was only possible to trigger a task (archive, upload, update or data collection) via the Android system alarm, which could be set to go off once, or at regularly after a fixed interval. However, an application may require more flexibility over the scheduling of a task. Here are some examples:
+
+    * Collect data from a probe every hour with a fixed uniform probability.
+    * Upload data to the server every 12 hours only if the battery level is above a threshold.
+    * Collect accelerometer data every time a phone call is received.
+    * Record a video whenever the activity state of the device is "driving".
+
+The new scheduler design supports the above use-cases and many more. The pipeline config format is extended to allow the users to specify complex schedules in a simple manner (see next section). Those who require more functionality from the scheduler can easily add new probes/filters/actions. See "Digging Deeper" for an in-depth understanding of the scheduler module.
+
+==Config==
+
+The config file format has been extended to support the new features of the scheduler, while maintaining compatibility with the older versions of the config file (See Configuration). Use the @schedule tag to specify different types of schedules:
+
+===Basic Schedule===
+This case consists of setting an alarm with the Android AlarmManager. This is the only scheduling mechanism available upto Funf v0.4. The config format for this use-case is left unchanged to maintain compatibility with config files written for previous versions of Funf. The following parameters can be used:
+
+    * *interval* - The period (in seconds) after which the task is to be repeated. If this is zero or not specified, the task will be executed only once.
+    * *duration* - The time (in seconds) for which the task should be executed (must be less than interval). If the task only needs to be triggered and not stopped, make this is zero or non-existent.
+    * *strict* - If the trigger time needs to be exact, make this "true". However, inexact triggers are more power-efficient, so keep this "false" if aprroximate trigger time is suitable for the application. (Default is false.)
+    * *offset* - The Unix timestamp (in seconds) at which to start the task. If "offset" is in the past, the start time is set as the immediate next time in the future that occurs in the sequence starting at "offset" and having a period of "interval" seconds. If "offset" is null or zero, the task will be scheduled to start immediately. If "interval" is invalid and "offset" is valid, this schedules a one-time alarm to go off at the Unix timestamp referred by "offset" (in seconds).
+
+Example:
+
+{{{
+	{
+		"name": "example",
+		"version":1,
+		"archive": {
+			"@schedule": {"interval": 500}
+		},
+		"upload": {
+			"url": \"http://www.samplewebsite.com/uploadurl\",
+			"@schedule": {"interval": 86400}
+		},
+		"update": {
+			"url": \"http://www.samplewebsite.com/funfconfig\",
+			"@schedule": {"interval": 86400}
+		},
+		"data": [
+			{"@type": ".AccelerometerSensorProbe",
+		 	 "@schedule": {"interval": 300, "duration": 10},
+		 	 "sensorDelay": "NORMAL"
+			},
+			{"@type": ".SimpleLocationProbe",
+		 	 "@schedule": {"interval": 600, "offset": 84600},
+		 	 "goodEnoughAccuracy": 80,
+		 	 "maxWaitTime": 60
+			}
+		]
+	}
+}}}
+
+===Probe===
+In some applications, you may want to run a task whenever a particular probe fires, instead of a simple alarm. You can achieve this by simply specifying the probe's type and parameters in the @schedule tag. For example, to record the call log whenever the battery status changes:
+
+{{{
+		"data": [
+			{"@type": ".CallLogProbe",
+		 	 "@schedule": {"@type": ".BatteryProbe"}
+			},
+		]
+}}}
+
+Note that if you are specifying a probe in the @schedule object using a "@type" tag, all other members (except the @filter tag) in that @schedule object will be considered as parameters for that probe.
+
+===Filter===
+In many cases, you would want to run a task only if the output of a probe satisfies a certain condition, or if some other general condition is satisfied. You can achieve this by using the "@filter" tag in the @schedule object. For example, to collect accelerometer data every hour with a fixed probability:
+
+{{{
+		"data": [
+			{"@type": ".AccelerometerSensorProbe",
+  			 "sensorDelay": "NORMAL",
+		 	 "@schedule": {"interval": 3600,
+		 	               "@filter": {"@type": ".ProbabilisticFilter", 
+		 	                           "probability": 0.5} 
+		 	              }
+			},
+		]
+}}}
+
+The object specified in the @filter tag must be a filter class. Sample filters are supplied in the package "edu.mit.media.funf.filter", and new ones can be created easily (see "Digging Deeper").
+
+If you would like to use a chain of filters to achieve a complex scheduling behavior, simply add the filters as an array with the @filter tag:
+
+{{{
+		"data": [
+			{"@type": ".AccelerometerSensorProbe",
+  			 "sensorDelay": "NORMAL",
+		 	 "@schedule": {"interval": 3600,
+		 	               "@filter": [{"@type": ".LocalTimeOfDayFilter", 
+		 	                            "start": "06:00", "end": "18:00"},
+            		 	               {"@type": ".ProbabilisticFilter", 
+            		 	                "probability": 0.5}] 
+            		 	  }
+			},
+		]
+}}}
+
+===Nested Schedules===
+To achieve much more complex scheduling functionality, you can use nested @schedule tags. For example, to upload data to the server every 24 hours only if the battery level is above a threshold:
+
+{{{
+		"upload": {
+			"url": \"http://www.samplewebsite.com/uploadurl\",
+			"@schedule": {"@type": ".BatteryProbe",
+			              "@schedule": {"interval": 86400} }
+		}
+}}}
+
+
+==Note==
+Starting from Funf v0.5, we have added support for shortened resource names in the config file in certain cases:
+
+    * Builtin probes: When specifying builtin probes via the "@type" tag, you can skip the prefix "edu.mit.media.funf.probe.builtin" and it will be added automatically.
+    * Filters: When specifying filters via the "@type" tag within a "@filter" object, you can skip the prefix "edu.mit.media.funf.filter" and it will be added automatically.
+
+==Digging Deeper==
+Talk about code structure, including ProbeDataSource, CompositeDataSource, Filters, Actions, ActionAdapter, Startable.
+
