@@ -17,7 +17,7 @@ The new scheduler design supports the above use-cases and many more. The pipelin
 
 The config file format has been extended to support the new features of the scheduler, while maintaining compatibility with the older versions of the config file (See [Configuration]). Use the @schedule tag to specify different types of schedules:
 
-===Basic Schedule===
+===Basic Schedule (Alarm Trigger)===
 This case consists of setting an alarm with the Android AlarmManager. This is the only scheduling mechanism available upto Funf v0.4. The config format for this use-case is left unchanged to maintain compatibility with config files written for previous versions of Funf. The following parameters can be used:
 
     * *interval* - The period (in seconds) after which the task is to be repeated. If this is zero or not specified, the task will be executed only once.
@@ -56,7 +56,7 @@ Example:
 	}
 }}}
 
-===Probe Trigger===
+===Generic Probe Triggers===
 In some applications, you may want to run a task whenever a particular probe fires, instead of a simple alarm. You can achieve this by simply specifying the probe's type and parameters in the @schedule tag. For example, to record the call log whenever the battery status changes:
 
 {{{
@@ -69,7 +69,7 @@ In some applications, you may want to run a task whenever a particular probe fir
 
 Note that if you are specifying a probe in the @schedule object using a "@type" tag, all other members (except the @filter tag) in that @schedule object will be considered as parameters for that probe.
 
-===Filter===
+===Filters===
 In many cases, you would want to run a task only if the output of a probe satisfies a certain condition, or if some other general condition is satisfied. You can achieve this by using the "@filter" tag in the @schedule object. For example, to collect accelerometer data every hour with a fixed probability:
 
 {{{
@@ -92,7 +92,7 @@ If you would like to use a chain of filters to achieve a complex scheduling beha
 		"data": [
 			{"@type": ".AccelerometerSensorProbe",
   			 "sensorDelay": "NORMAL",
-		 	 "@schedule": {"interval": 3600,
+		 	 "@schedule": {"interval": 3600, "duration": 10,
 		 	               "@filter": [{"@type": ".LocalTimeOfDayFilter", 
 		 	                            "start": "06:00", "end": "18:00"},
             		 	               {"@type": ".ProbabilisticFilter", 
@@ -101,6 +101,8 @@ If you would like to use a chain of filters to achieve a complex scheduling beha
 			},
 		]
 }}}
+
+If the @filter tag is specified with an array of filter objects (as above), they will be converted into a chain of filters, with each filter feeding into the next, in the order of their appearance in the array. In the above example, the alarm is scheduled to go off every hour, which is activates the LocalTimeOfDayFilter. If the local device time is between 06:00 and 18:00, the ProbabilisticFilter is activated, which will fire with a probability of 0.5. Finally, the behavior of this pipeline is that the AccelerometerSensorProbe will be fired for 10 seconds approximately every hour between 06:00 and 18:00, with a probability of 0.5.
 
 ===Nested Schedules===
 To achieve much more complex scheduling functionality, you can use nested @schedule tags. For example, to upload data to the server every 24 hours only if the battery level is above a threshold:
@@ -122,11 +124,11 @@ This simple concept of creating nested schedule annotations can be used to imple
 ===Note===
 Starting from Funf v0.5, we have added support for shortened resource names in the config file in certain cases:
 
-    * Builtin probes: When specifying builtin probes via the "@type" tag, you can skip the prefix "edu.mit.media.funf.probe.builtin" and it will be added automatically.
-    * Filters: When specifying filters via the "@type" tag within a "@filter" object, you can skip the prefix "edu.mit.media.funf.filter" and it will be added automatically.
+    * *Builtin probes*: When specifying builtin probes via the "@type" tag, you can skip the prefix "edu.mit.media.funf.probe.builtin" and it will be added automatically.
+    * *Filters*: When specifying filters via the "@type" tag within a "@filter" object, you can skip the prefix "edu.mit.media.funf.filter" and it will be added automatically.
 
 ==Digging Deeper==
-The scheduler design makes it very easy to write new components that perform specific tasks and can be plugged in easily with the rest of the system. If you implement a new probe, it can be used as a trigger by simply referring to it via the "@type" tag within a "@schedule" object, and specifying its parameters in the same "@schedule" object. Similarly, you could implement a new filter to suit your purpose and refer to it in the "@filter" object.
+The scheduler design makes it very easy to write new components that perform specific tasks which can be plugged in easily with the rest of the system. If you implement a new probe, it can be used as a trigger by simply referring to it via the "@type" tag within a "@schedule" object, and specifying its parameters in the same "@schedule" object. Similarly, you could implement a new filter to suit your purpose and refer to it in the "@filter" object.
 
 TODO: Describe the code structure, including ProbeDataSource, CompositeDataSource, Filters, Actions, ActionAdapter, Startable.
 
