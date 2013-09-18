@@ -93,16 +93,18 @@ If you would like to use a chain of filters to achieve a complex scheduling beha
 			{"@type": ".AccelerometerSensorProbe",
   			 "sensorDelay": "NORMAL",
 		 	 "@schedule": {"interval": 3600, "duration": 10,
-		 	               "@filter": [{"@type": ".LocalTimeOfDayFilter", 
-		 	                            "start": "06:00", "end": "18:00"},
-            		 	               {"@type": ".ProbabilisticFilter", 
-            		 	                "probability": 0.5}] 
+		 	               "@filter": [
+		 	                    {"@type": ".LocalTimeOfDayFilter", 
+		 	                     "start": "06:00", "end": "18:00"},
+            		 	        {"@type": ".ProbabilisticFilter", 
+            		 	         "probability": 0.5}
+            		 	        ]
             		 	  }
 			},
 		]
 }}}
 
-If the @filter tag is specified with an array of filter objects (as above), they will be converted into a chain of filters, with each filter feeding into the next, in the order of their appearance in the array. In the above example, the alarm is scheduled to go off every hour, which is activates the LocalTimeOfDayFilter. If the local device time is between 06:00 and 18:00, the ProbabilisticFilter is activated, which will fire with a probability of 0.5. Finally, the behavior of this pipeline is that the AccelerometerSensorProbe will be fired for 10 seconds approximately every hour between 06:00 and 18:00, with a probability of 0.5.
+If the @filter tag is specified with an array of filter objects (as above), they will be converted into a chain of filters, with each filter feeding into the next, in the order of their appearance in the array. In the above example, the alarm is scheduled to go off every hour, which activates the LocalTimeOfDayFilter. If the local device time is between 06:00 and 18:00, the ProbabilisticFilter is activated, which will fire with a probability of 0.5. Finally, the behavior of this pipeline is that the AccelerometerSensorProbe will be fired for 10 seconds approximately every hour between 06:00 and 18:00, with a probability of 0.5.
 
 ===Nested Schedules===
 To achieve much more complex scheduling functionality, you can use nested @schedule tags. For example, to upload data to the server every 24 hours only if the battery level is above a threshold:
