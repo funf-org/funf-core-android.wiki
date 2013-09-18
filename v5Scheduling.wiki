@@ -4,7 +4,7 @@
 Funf v0.5 introduces a new paradigm for scheduling which provides the user with more control over the conditions under which any task may be executed.
 
 ==What's New==
-Until Funf v0.4, it was only possible to trigger a task (archive, upload, update or data collection) via the Android system alarm, which could be set to go off once, or at regularly after a fixed interval. However, an application may require more flexibility over the scheduling of a task. Here are some examples:
+Until Funf v0.4, it was only possible to trigger a task (archive, upload, update or data collection) via the Android system alarm, which could be set to go off once, or regularly at a fixed interval. However, an application may require more flexibility over the scheduling of a task. Here are some examples:
 
     * Collect data from a probe every hour with a fixed uniform probability.
     * Upload data to the server every 12 hours only if the battery level is above a threshold.
@@ -99,7 +99,7 @@ If you would like to use a chain of filters to achieve a complex scheduling beha
                                 {"@type": ".ProbabilisticFilter", 
                                  "probability": 0.5}
                                 ]
-            		 	  }
+                          }
 			},
 		]
 }}}
