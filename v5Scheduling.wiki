@@ -94,11 +94,11 @@ If you would like to use a chain of filters to achieve a complex scheduling beha
   			 "sensorDelay": "NORMAL",
 		 	 "@schedule": {"interval": 3600, "duration": 10,
 		 	               "@filter": [
-		 	                    {"@type": ".LocalTimeOfDayFilter", 
-		 	                     "start": "06:00", "end": "18:00"},
-            		 	        {"@type": ".ProbabilisticFilter", 
-            		 	         "probability": 0.5}
-            		 	        ]
+                                {"@type": ".LocalTimeOfDayFilter", 
+                                 "start": "06:00", "end": "18:00"},
+                                {"@type": ".ProbabilisticFilter", 
+                                 "probability": 0.5}
+                                ]
             		 	  }
 			},
 		]
