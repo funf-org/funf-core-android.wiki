@@ -15,7 +15,7 @@ The new scheduler design supports the above use-cases and many more. The pipelin
 
 ==Config==
 
-The config file format has been extended to support the new features of the scheduler, while maintaining compatibility with the older versions of the config file (See Configuration). Use the @schedule tag to specify different types of schedules:
+The config file format has been extended to support the new features of the scheduler, while maintaining compatibility with the older versions of the config file (See [Configuration]). Use the @schedule tag to specify different types of schedules:
 
 ===Basic Schedule===
 This case consists of setting an alarm with the Android AlarmManager. This is the only scheduling mechanism available upto Funf v0.4. The config format for this use-case is left unchanged to maintain compatibility with config files written for previous versions of Funf. The following parameters can be used:
@@ -56,7 +56,7 @@ Example:
 	}
 }}}
 
-===Probe===
+===Probe Trigger===
 In some applications, you may want to run a task whenever a particular probe fires, instead of a simple alarm. You can achieve this by simply specifying the probe's type and parameters in the @schedule tag. For example, to record the call log whenever the battery status changes:
 
 {{{
@@ -108,18 +108,25 @@ To achieve much more complex scheduling functionality, you can use nested @sched
 {{{
 		"upload": {
 			"url": \"http://www.samplewebsite.com/uploadurl\",
-			"@schedule": {"@type": ".BatteryProbe",
-			              "@schedule": {"interval": 86400} }
+			"@schedule": {"@type": ".BatteryStateProbe",
+			              "@schedule": {"interval": 86400},
+			              "@filter": {"@type": ".KeyValueFilter",
+			                          "matches": { "state": "HIGH" } } }
 		}
 }}}
 
+The nested (inner) schedule object acts as a trigger for the outer schedule object, which in turn is the trigger for the task in question. So in the above example, the alarm is triggered every 86400 seconds (24 hours), which triggers the BatteryStateProbe, which emits the current battery state. The KeyValueFilter checks the data returned from the BatteryStateProbe, and only if the state is "HIGH", the upload task is executed.
 
-==Note==
+This simple concept of creating nested schedule annotations can be used to implement increasingly complex scheduling functionality.
+
+===Note===
 Starting from Funf v0.5, we have added support for shortened resource names in the config file in certain cases:
 
     * Builtin probes: When specifying builtin probes via the "@type" tag, you can skip the prefix "edu.mit.media.funf.probe.builtin" and it will be added automatically.
     * Filters: When specifying filters via the "@type" tag within a "@filter" object, you can skip the prefix "edu.mit.media.funf.filter" and it will be added automatically.
 
 ==Digging Deeper==
-Talk about code structure, including ProbeDataSource, CompositeDataSource, Filters, Actions, ActionAdapter, Startable.
+The scheduler design makes it very easy to write new components that perform specific tasks and can be plugged in easily with the rest of the system. If you implement a new probe, it can be used as a trigger by simply referring to it via the "@type" tag within a "@schedule" object, and specifying its parameters in the same "@schedule" object. Similarly, you could implement a new filter to suit your purpose and refer to it in the "@filter" object.
+
+TODO: Describe the code structure, including ProbeDataSource, CompositeDataSource, Filters, Actions, ActionAdapter, Startable.
 
