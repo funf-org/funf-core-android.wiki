@@ -3,6 +3,7 @@
   * [Overview Documentation]
     * [DevelopingNewProbes Developing New Probes]
     * [Configuration]
+    * [v5Scheduling Scheduling (v0.5)]
     * [StoringData Storing Data]
     * [ServerCommunication Server Communication]
     * [ProcessingData Processing Data]

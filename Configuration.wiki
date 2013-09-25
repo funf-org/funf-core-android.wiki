@@ -39,7 +39,7 @@ The archive, upload, and update objects, along with all of the data objects can 
 	]
 }}}
 
-Actions can also be schedule directly using the schedules field.  The name 
+Starting from Funf v0.5, we have redesigned the scheduler module to incorporate more complex scheduling tasks. See the [v5Scheduling Scheduling] page for a detailed description.
 
 
 ===Example===
