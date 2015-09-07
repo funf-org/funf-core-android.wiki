@@ -1,7 +1,0 @@
-#summary An overview of the Funf package structure
-
-The Funf framework is divided into three repositories.
-
-  * *[FunfArchitecture Funf]* [http://code.google.com/p/funf-open-sensing-framework/source/checkout (source)] - The main library used to build Funf applications.
-  * *[Scripts]* [http://code.google.com/p/funf-open-sensing-framework/source/checkout?repo=scripts (source)] - Scripts to help in acquiring, processing, and analyzing Funf data.
-  * *[Samples]* [http://code.google.com/p/funf-open-sensing-framework/source/checkout?repo=samples (source)] - Examples of Funf probes and applications.
