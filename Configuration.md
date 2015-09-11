@@ -26,15 +26,15 @@ The built in pipeline is called the BasicPipeline.  Unless specified otherwise, 
 
 ### Scheduling
 The archive, upload, and update objects, along with all of the data objects can optionally be given a custom schedule. By adding the "@schedule" field to their objects.  For example:
-```
-	"archive": {
-		"@schedule": {"interval": 3600}
-	},
-	"data": [
-		{"@type": "edu.mit.media.funf.probe.builtin.AccelerometerSensorProbe",
-		 "@schedule": {"interval": 300, "duration": 10, "strict": true}
-		}
-	]
+```java
+"archive": {
+            "@schedule": {"interval": 3600}
+           },
+"data": [
+         {"@type": "edu.mit.media.funf.probe.builtin.AccelerometerSensorProbe",
+	  "@schedule": {"interval": 300, "duration": 10, "strict": true}
+	 }
+        ]
 ```
 
 Starting from Funf v0.5, we have redesigned the scheduler module to incorporate more complex scheduling tasks. See the [Scheduling](v5Scheduling.md) page for a detailed description.
@@ -42,31 +42,31 @@ Starting from Funf v0.5, we have redesigned the scheduler module to incorporate 
 
 ### Example
 ```
-	{
-		"name": "example",
-		"version":1,
-		"archive": {
-			"@schedule": {"interval": 500}
-		},
-		"upload": {
-			"url": \"http://www.samplewebsite.com/uploadurl\",
-			"@schedule": {"interval": 86400}
-		},
-		"update": {
-			"url": \"http://www.samplewebsite.com/funfconfig\",
-			"@schedule": {"interval": 86400}
-		},
-		"data": [
-			"edu.mit.media.funf.probe.builtin.BatteryProbe",
-			{"@type": "edu.mit.media.funf.probe.builtin.AccelerometerSensorProbe",
-		 	 "@schedule": {"interval": 300, "duration": 10},
-		 	 "sensorDelay": "NORMAL"
-			},
-			{"@type": "edu.mit.media.funf.probe.builtin.SimpleLocationProbe",
-		 	 "@schedule": {"interval": 600},
-		 	 "goodEnoughAccuracy": 80,
-		 	 "maxWaitTime": 60
-			}
-		]
-	}
+{
+    "name": "example",
+    "version":1,
+    "archive": {
+                "@schedule": {"interval": 500}
+    },
+    "upload": {
+                  "url": \"http://www.samplewebsite.com/uploadurl\",
+                  "@schedule": {"interval": 86400}
+    },
+    "update": {
+                  "url": \"http://www.samplewebsite.com/funfconfig\",
+                  "@schedule": {"interval": 86400}
+    },
+    "data": [
+ 	        "edu.mit.media.funf.probe.builtin.BatteryProbe",
+                {"@type": "edu.mit.media.funf.probe.builtin.AccelerometerSensorProbe",
+                 "@schedule": {"interval": 300, "duration": 10},
+                 "sensorDelay": "NORMAL"
+	        },
+	        {"@type": "edu.mit.media.funf.probe.builtin.SimpleLocationProbe",
+	         "@schedule": {"interval": 600},
+	         "goodEnoughAccuracy": 80,
+	         "maxWaitTime": 60
+	        }
+	     ]
+}
 ```
