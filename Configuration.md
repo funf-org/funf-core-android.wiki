@@ -67,6 +67,6 @@ Starting from Funf v0.5, we have redesigned the scheduler module to incorporate 
 	         "goodEnoughAccuracy": 80,
 	         "maxWaitTime": 60
 	        }
-	     ]
+            ]
 }
 ```
