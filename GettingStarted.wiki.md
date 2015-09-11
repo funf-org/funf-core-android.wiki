@@ -68,4 +68,4 @@ protected void onCreate(Bundle savedInstanceState) {
 }
 ```
 
-See the [Configuration](Configuration.md) document to learn how to configure pipelines. For a step-by-step tutorial of how to build Funf apps, check out the [Tutorial](WifiScannerTutorial.md).
+See the [Configuration](Configuration.wiki.md) document to learn how to configure pipelines. For a step-by-step tutorial of how to build Funf apps, check out the [Tutorial](WifiScannerTutorial.md).
