@@ -41,7 +41,7 @@ Starting from Funf v0.5, we have redesigned the scheduler module to incorporate 
 
 
 ### Example
-```
+```java
 {
     "name": "example",
     "version":1,
