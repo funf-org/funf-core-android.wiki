@@ -1,7 +1,7 @@
 # Funf Architecture
 
 
-The Funf [source code](http://code.google.com/p/funf-open-sensing-framework/source/checkout) is divided into a few mostly independent packages.
+The Funf [source code](https://github.com/funf-org/funf-core-android/) is divided into a few mostly independent packages.
 This is a quick overview to get developers acquainted with the functionality and structure of the Funf package structure.
 Many classes are public, to encourage experimentation and extending the system.
 
