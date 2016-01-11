@@ -13,7 +13,7 @@ The new scheduler design supports the above use-cases and many more. The pipelin
 
 ## Config
 
-The config file format has been extended to support the new features of the scheduler, while maintaining compatibility with the older versions of the config file (See [Configuration](Configuration.md)). Use the @schedule tag to specify different types of schedules:
+The config file format has been extended to support the new features of the scheduler, while maintaining compatibility with the older versions of the config file (See [Configuration](Configuration)). Use the @schedule tag to specify different types of schedules:
 
 ### Basic Schedule (Alarm Trigger)
 This case consists of setting an alarm with the Android AlarmManager. This is the only scheduling mechanism available upto Funf v0.4. The config format for this use-case is left unchanged to maintain compatibility with config files written for previous versions of Funf. The following parameters can be used:
@@ -159,7 +159,7 @@ The scheduler design makes it very easy to write new components that perform spe
 Here is a brief description of the building blocks of the scheduler, which should help you get started with extending it to implement your desired functionality. For complete details, please view the actual source code.
 
 ### Probes
-Probes are exactly the same classes as used for data collection in Funf. However, starting from Funf v0.5, probes can be used for scheduling purposes as well. You can use any of the probes in "edu.mit.media.funf.probe.builtin" package as a scheduling trigger. Moreover, new probes can be developed for supporting new scheduling triggers (see [DevelopingNewProbes](DevelopingNewProbes.md)).
+Probes are exactly the same classes as used for data collection in Funf. However, starting from Funf v0.5, probes can be used for scheduling purposes as well. You can use any of the probes in "edu.mit.media.funf.probe.builtin" package as a scheduling trigger. Moreover, new probes can be developed for supporting new scheduling triggers (see [DevelopingNewProbes](DevelopingNewProbes)).
 
 ### Filters
 Filter classes implement DataListener and DataSource interfaces, and their basic operation is simple: (1) listen for data, (2) when data is received check for some specific condition in the data or in the Android device, (3) decide whether to pass on the data or to discard it. See the sample filter classes in "edu.mit.media.funf.filter" package. You can implement new filter classes and use them in your config file directly.
