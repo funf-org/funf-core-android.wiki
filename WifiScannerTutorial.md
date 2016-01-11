@@ -1,5 +1,5 @@
 # Wifi Scanner Tutorial
-One of the big goals for Funf v0.4 was to make creating new apps simple.  This is a basic tutorial of how to build your own Funf app.  (Compare with the [Funf v0.3 Tutorial](v3WifiScannerTutorial.md) to see how much simpler things have gotten!)  This tutorial assumes you know the basics of creating an Android application.  If you are new to Android, start with Android’s Building Your First App tutorial. ( http://developer.android.com/training/basics/firstapp/index.html )
+One of the big goals for Funf v0.4 was to make creating new apps simple.  This is a basic tutorial of how to build your own Funf app.  (Compare with the [Funf v0.3 Tutorial](v3WifiScannerTutorial) to see how much simpler things have gotten!)  This tutorial assumes you know the basics of creating an Android application.  If you are new to Android, start with Android’s Building Your First App tutorial. ( http://developer.android.com/training/basics/firstapp/index.html )
 At the end of this tutorial you will have made an android application that periodically scans for Wifi access points and their location, and also has an interface for scanning on demand, and viewing the results.
 
 First things first, create a brand new Android app.  You can do this using either Eclipse or the command line tools provided with the Android SDK.  (http://developer.android.com/training/basics/firstapp/creating-project.html )  Funf only supports API 8 and above, so add the following line to the android manifest:
@@ -9,7 +9,7 @@ First things first, create a brand new Android app.  You can do this using eithe
 
 ## Required Libraries
 
-First of all, you need to have the Funf library .jar file in your project's "libs" folder. In addition, you'll need to download a modified version of the GSON library and place it in the "libs" folder as well. Both can be found [here](https://code.google.com/p/funf-open-sensing-framework/downloads/list).
+First of all, you need to have the Funf library .jar file in your project's "libs" folder. In addition, you'll need to download a modified version of the GSON library and place it in the "libs" folder as well. Both can be found [here](https://github.com/funf-org/funf-core-android/releases).
 
 ## Permissions
 
@@ -96,7 +96,7 @@ Since there is no activity currently, you can verify the application is running 
 
 To make this application a bit more user friendly we should give a few options to control the data collection. We are going to give the user the ability to enable and disable collection, as well as to scan immediately if they know they want wifi data at a given time.
 
-Let’s start by creating a new Activity called MainActivity.java. Set it up to be launchable from the app list by adding the following to theAndroidManifest.xml.
+Let’s start by creating a new Activity called MainActivity.java. Set it up to be launchable from the app list by adding the following to the AndroidManifest.xml.
 
 ```
 <activity android:name=".MainActivity">
@@ -328,7 +328,7 @@ public void onServiceConnected(ComponentName name, IBinder service) {
 Data collected by Funf is periodically archived to the SDCard as encrypted SQLite database files. They can be found at:"/sdcard/`<app_package_name>`/default".
 Data analysis
 
-Once you have your encrypted database files, you can decrypt and merge them using the Funf scripts package. Details on how to use these scripts can be found in the [README](http://code.google.com/p/funf-open-sensing-framework/source/browse/README?repo=scripts).
+Once you have your encrypted database files, you can decrypt and merge them using the Funf scripts package. Details on how to use these scripts can be found in the [README](https://github.com/funf-org/funf-scripts).
 A typical usage would be
 ```
 > python dbdecrypt.py *.db
@@ -336,4 +336,4 @@ A typical usage would be
 > python dbmerge.py *.db
 ```
 
-This will produce a SQlite database file with data from all of the individual files. Check out [ProcessingData](ProcessingData.md) for details about the table structure. From here you can either use the [SQLite command line program](http://www.sqlite.org/download.html), [SQLite Database Browser](http://sqlitebrowser.sourceforge.net/), or write a custom script.
+This will produce a SQlite database file with data from all of the individual files. Check out [ProcessingData](ProcessingData) for details about the table structure. From here you can either use the [SQLite command line program](http://www.sqlite.org/download.html), [SQLite Database Browser](http://sqlitebrowser.sourceforge.net/), or write a custom script.
