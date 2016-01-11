@@ -14,4 +14,4 @@ Default path is ‘/data’.
 
 
 ## Example
-An [example python server](http://code.google.com/p/funf-open-sensing-framework/source/browse/simple_server/funfserver.py?repo=scripts) that supports this protocol is available in the [scripts repository](http://code.google.com/p/funf-open-sensing-framework/source/checkout?repo=scripts).
+An [example python server](https://github.com/funf-org/funf-scripts/blob/master/simple_server/funfserver.py) that supports this protocol is available in the [scripts repository](https://github.com/funf-org/funf-scripts).
