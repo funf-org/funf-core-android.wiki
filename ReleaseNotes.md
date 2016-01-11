@@ -9,7 +9,7 @@ The main Funf library jar.
   * Fixed bug where non-us locales were unable to create databases
 
 ### Funf v0.4.1
-> For more details on the key updates see the [Funf v0.4 Release Overview](v4ReleaseOverview.md).
+> For more details on the key updates see the [Funf v0.4 Release Overview](v4ReleaseOverview).
 
   * Funf now runs as a single service instead of a service per probe.
   * Internal communication now implemented using internal function calls in the same JVM rather than inter-process communications.
