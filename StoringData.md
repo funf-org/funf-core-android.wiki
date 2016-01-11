@@ -39,4 +39,4 @@ For instance if there is 200MB of free space available on the SD Card, then the 
 
 ## Uploading
 Collecting the data from phones can be tedious if you have to access the phones SD cards directly.  To automate this process the upload action will scan your archive for files and periodically upload them.  The built-in `HttpArchive` will POST them to a configurable URL.
-See the [ServerCommunication](ServerCommunication.md) page for details.
+See the [ServerCommunication](ServerCommunication) page for details.
