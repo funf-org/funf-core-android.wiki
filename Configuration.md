@@ -37,7 +37,7 @@ The archive, upload, and update objects, along with all of the data objects can 
         ]
 ```
 
-Starting from Funf v0.5, we have redesigned the scheduler module to incorporate more complex scheduling tasks. See the [Scheduling](v5Scheduling.md) page for a detailed description.
+Starting from Funf v0.5, we have redesigned the scheduler module to incorporate more complex scheduling tasks. See the [Scheduling](v5Scheduling) page for a detailed description.
 
 
 ### Example

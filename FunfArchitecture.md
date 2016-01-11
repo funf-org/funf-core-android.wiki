@@ -33,7 +33,7 @@ content provider that contains a date.  A `ImpulseProbe` is useful for very simp
 long running processes and just return one burst of data.
 
 ## probe.builtin
-Many common probes are already built and available in this package.  For details see the [javadocs](javadocs.md).
+Many common probes are already built and available in this package.  For details see the [javadocs](javadocs).
 
 ## storage
 Recording data to disk and sending it to a server is a common requirement.  The `storage` package contains
