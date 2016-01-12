@@ -29,5 +29,5 @@ inconsistent on mobile devices.  Funf's data management services
 is robust in the face of unavailable SD cards and inconsistent network
 availability.
 
-### Javadocs
-Complete Javadocs can be found [here](http://wiki.funf-open-sensing-framework.googlecode.com/git/docs/index.html).
+### Open Source
+Complete source can be found [here](https://github.com/funf-org/funf-core-android/).
