@@ -25,7 +25,7 @@ This case consists of setting an alarm with the Android AlarmManager. This is th
 
 Example:
 
-```
+```json
 		"data": [
 			{"@type": ".AccelerometerSensorProbe",
 		 	 "@schedule": {"interval": 300, "duration": 10},
@@ -42,7 +42,7 @@ Example:
 ### Generic Probe Triggers
 In some applications, you may want to run a task whenever a particular probe fires, instead of a simple alarm. You can achieve this by simply specifying the probe's type and parameters in the @schedule tag. For example, to record the call log whenever the battery status changes:
 
-```
+```json
 		"data": [
 			{"@type": ".CallLogProbe",
 		 	 "@schedule": {"@type": ".BatteryProbe"}
@@ -55,7 +55,7 @@ Note that if you are specifying a probe in the @schedule object using a "@type" 
 ### Filters
 In many cases, you would want to run a task only if the output of a probe satisfies a certain condition, or if some other general condition is satisfied. You can achieve this by using the "@filter" tag in the @schedule object. For example, to collect accelerometer data every hour with a fixed probability:
 
-```
+```json
 		"data": [
 			{"@type": ".AccelerometerSensorProbe",
   			 "sensorDelay": "NORMAL",
@@ -71,7 +71,7 @@ The object specified in the @filter tag must be a filter class. Sample filters a
 
 If you would like to use a chain of filters to achieve a complex scheduling behavior, simply add the filters as an array with the @filter tag:
 
-```
+```json
 		"data": [
 			{"@type": ".AccelerometerSensorProbe",
   			 "sensorDelay": "NORMAL",
@@ -92,7 +92,7 @@ If the @filter tag is specified with an array of filter objects (as above), they
 ### Nested Schedules
 To achieve much more complex scheduling functionality, you can use nested @schedule tags. For example, to upload data to the server every 24 hours only if the battery level is above a threshold:
 
-```
+```json
 		"upload": {
 			"url": \"http://www.samplewebsite.com/uploadurl\",
 			"@schedule": {"@type": ".BatteryStateProbe",
@@ -114,7 +114,7 @@ Starting from Funf v0.5, we have added support for shortened resource names in t
 
 ### Consolidated Example
 
-```
+```json
 	{
 		"name": "example",
 		"version":1,
@@ -125,11 +125,11 @@ Starting from Funf v0.5, we have added support for shortened resource names in t
 		                              "matches": { "state": "HIGH" } } }
 		},
 		"upload": {
-			"url": \"http://www.samplewebsite.com/uploadurl\",
+			"url": "http://www.samplewebsite.com/uploadurl",
 			"@schedule": {"interval": 86400}
 		},
 		"update": {
-			"url": \"http://www.samplewebsite.com/funfconfig\",
+			"url": "http://www.samplewebsite.com/funfconfig",
 			"@schedule": {"interval": 86400}
 		},
 		"data": [
@@ -171,7 +171,7 @@ You can implement new actions to perform custom tasks. All action classes must s
 
 By default, the scheduler uses the StartableAction to run the specified probe. To use your custom action, you must include a "@trigger" member within the "@schedule" tag which identifies your action class. For example, in the following config, the AccelerometerSensorProbe will be started/stopped for 10 seconds every hour by the StartableAction:
 
-```
+```json
 		"data": [
 			{"@type": ".AccelerometerSensorProbe",
   			 "sensorDelay": "NORMAL",
@@ -182,7 +182,7 @@ By default, the scheduler uses the StartableAction to run the specified probe. T
 
 However, if you want to "toggle" the probe between on/off every hour, you could implement a custom ToggleAction that activates/deactivates the ProbeDataSource, and modify your config as follows:
 
-```
+```json
 		"data": [
 			{"@type": ".AccelerometerSensorProbe",
   			 "sensorDelay": "NORMAL",
