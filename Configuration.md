@@ -49,11 +49,11 @@ Starting from Funf v0.5, we have redesigned the scheduler module to incorporate 
                 "@schedule": {"interval": 500}
     },
     "upload": {
-                  "url": \"http://www.samplewebsite.com/uploadurl\",
+                  "url": "http://www.samplewebsite.com/uploadurl",
                   "@schedule": {"interval": 86400}
     },
     "update": {
-                  "url": \"http://www.samplewebsite.com/funfconfig\",
+                  "url": "http://www.samplewebsite.com/funfconfig",
                   "@schedule": {"interval": 86400}
     },
     "data": [
