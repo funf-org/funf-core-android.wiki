@@ -6,7 +6,7 @@ The storage mechanisms can be used independently from the rest of Funf.
 The database service is a simple recording service, which writes to a database all data sent to it via intents.
 Any data can be recorded just by sending  it to the pipeline.
 
-```
+```java
 JsonObject config = new JsonObject();
 config.addProperty("@type", "test")
 JsonObject data = new JsonObject();
@@ -20,7 +20,7 @@ pipeline.onDataReceived(JsonUtils.immutable(config), JsonUtils.immutable(data));
 To prevent databases from becoming to large and minimize the chance of corrupting a large amount of data, the database is periodically archived to another file.  This behavior of the archive is customizable.  Here we will discuss the behavior of the default archive in Funf.
 
 An archive is triggered by sending the "archive" action to the pipeline.
-```
+```java
 pipeline.onRun("archive", null);
 ```
 
