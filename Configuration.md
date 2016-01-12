@@ -26,7 +26,7 @@ The built in pipeline is called the BasicPipeline.  Unless specified otherwise, 
 
 ### Scheduling
 The archive, upload, and update objects, along with all of the data objects can optionally be given a custom schedule. By adding the "@schedule" field to their objects.  For example:
-```java
+```json
 "archive": {
             "@schedule": {"interval": 3600}
            },
@@ -41,7 +41,7 @@ Starting from Funf v0.5, we have redesigned the scheduler module to incorporate 
 
 
 ### Example
-```java
+```json
 {
     "name": "example",
     "version":1,
