@@ -3,7 +3,7 @@ One of the big goals for Funf v0.4 was to make creating new apps simple.  This i
 At the end of this tutorial you will have made an android application that periodically scans for Wifi access points and their location, and also has an interface for scanning on demand, and viewing the results.
 
 First things first, create a brand new Android app.  You can do this using either Eclipse or the command line tools provided with the Android SDK.  (http://developer.android.com/training/basics/firstapp/creating-project.html )  Funf only supports API 8 and above, so add the following line to the android manifest:
-```
+```xml
 <uses-sdk android:minSdkVersion="8" android:targetSdkVersion="17" />
 ```
 
@@ -15,7 +15,7 @@ First of all, you need to have the Funf library .jar file in your project's "lib
 
 There are some permissions that are required by Funf, and others that are optional.  The required permissions should be added to the `AndroidManifest.xml`.
 
-```
+```xml
     <!-- Launching -->
     <uses-permission android:name="android.permission.BATTERY_STATS" />
    
@@ -28,7 +28,7 @@ There are some permissions that are required by Funf, and others that are option
 
 Since we will be using the WifiProbe and the LocationProbe we also have to add the following optional permissions:
 
-```
+```xml
     <!-- Location probe -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>  
@@ -44,7 +44,7 @@ For any given built-in probe, you can determine which permissions are required b
 
 The FunfManager service is responsible for managing and running all pipelines, probes, and schedules.  To allow the service to run you must declare it in the AndroidManifest.xml within the `<application>` tag. To ensure it continues to run, even after reboots and crashes, we also add the Launcher broadcast receiver which has the single job of keeping the FunfManager running.
 
-```
+```xml
 <service android:name="edu.mit.media.funf.FunfManager">
     <meta-data android:name="default" android:value="@string/default_pipeline"/>
 </service>
@@ -65,7 +65,7 @@ Every `<meta-data>` tag inside of FunfManager sets up a pipeline.  The name of t
 
 In the last section we defined a pipeline called “default” and told the FunfManager that the configuration was in the res/values/strings.xml file.  Let’s build that configuration file.  Below is a basic configuration in your strings.xml file.
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Funf Collector</string>
@@ -98,7 +98,7 @@ To make this application a bit more user friendly we should give a few options t
 
 Let’s start by creating a new Activity called MainActivity.java. Set it up to be launchable from the app list by adding the following to the AndroidManifest.xml.
 
-```
+```xml
 <activity android:name=".MainActivity">
     <intent-filter>
         <action android:name="android.intent.action.MAIN" />
@@ -112,7 +112,7 @@ Some text explaining what the app does
 A checkbox to enable or disable data collection
 A button to move all data to the SD card immediately
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
                     android:orientation="vertical"
@@ -139,7 +139,7 @@ A button to move all data to the SD card immediately
 ```
 
 Now we'll override the onCreate method of the MainActivity to respond to events from our new buttons. When buttons are clicked the activity will send an action to the pipeline, or enable/disable the pipeline entirely in the FunfManager.
-```
+```java
 @Override
 protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
@@ -185,7 +185,7 @@ protected void onCreate(Bundle savedInstanceState) {
 
 Finally, let’s do some general setup and get a reference to the FunfManager when the service binds.  From the FunfManager we can get access to the same probe objects that all pipelines will use, as well as the pipelines themselves.
 
-```
+```java
 public class MainActivity extends Activity implements DataListener {
 
 public static final String PIPELINE_NAME = "default";
@@ -246,7 +246,7 @@ Data Count
 
 First of all let's start keeping track of data that is received with a simple counter. In MainActivity add the following code:
 
-```
+```java
 private static final String TOTAL_COUNT_SQL = "SELECT count(*) FROM " + NameValueDatabaseHelper.DATA_TABLE.name;
 /**
 * Queries the database of the pipeline to determine how many rows of data we have recorded so far.
@@ -268,7 +268,7 @@ private void updateScanCount() {
 ```
 
 And ensure that the number gets incremented when the pipeline receives a complete data batch by overriding the onDataCompleted method.
-```
+```java
 @Override
 public void onDataCompleted(IJsonObject probeConfig, JsonElement checkpoint) {
     updateScanCount();
@@ -279,7 +279,7 @@ public void onDataCompleted(IJsonObject probeConfig, JsonElement checkpoint) {
 ```
 
 Now let's add an element to display this data count. In the main.xml layout file we add our UI element.
-```
+```xml
 <TextView android:id="@+id/dataCountText" 
     android:text="None" 
     android:layout_width="wrap_content" 
@@ -289,7 +289,7 @@ Now let's add an element to display this data count. In the main.xml layout file
 ## Scan Now Button
 
 Users may find the need to scan at a particular moment. Let's create the UI element in main.xml.
-```
+```xml
 <Button android:id="@+id/scanNowButton"
         android:text="Scan Now"
         android:layout_width="fill_parent"
@@ -297,7 +297,7 @@ Users may find the need to scan at a particular moment. Let's create the UI elem
 ```
 
 Then set the button functionality by adding the following code to onCreate in MainActivity?.java to enable the scan now button.
-```
+```java
 // Forces the pipeline to scan now
 scanNowButton = (Button) findViewById(R.id.scanNowButton);
 scanNowButton.setEnabled(false);
@@ -316,7 +316,7 @@ scanNowButton.setOnClickListener(new OnClickListener() {
 ```
 
 And lastly, make sure the buttons are enabled once the FunfManager is connected
-```
+```java
 public void onServiceConnected(ComponentName name, IBinder service) {
     …
     scanNowButton.setEnabled(true);
@@ -330,7 +330,7 @@ Data analysis
 
 Once you have your encrypted database files, you can decrypt and merge them using the Funf scripts package. Details on how to use these scripts can be found in the [README](https://github.com/funf-org/funf-scripts).
 A typical usage would be
-```
+```shell
 > python dbdecrypt.py *.db
 ... enter password (changeme by default)
 > python dbmerge.py *.db
